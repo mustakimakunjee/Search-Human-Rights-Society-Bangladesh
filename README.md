@@ -9,7 +9,7 @@ Search Human Rights Society Bangladesh-এর স্ট্যাটিক ওয
 - `index.html` — সব বাংলা লেখা
 - `js/main.js` — English অনুবাদ (`EN`), মেনু ও ফর্ম
 - `css/style.css` — ডিজাইন ও রং (`:root`-এ রং বদলান)
-- `assets/logo.svg` — অস্থায়ী লোগো, আসল লোগো দিয়ে বদলান
+- `assets/logo.png`, `assets/favicon.png` — সংগঠনের লোগো
 
 ## যা বদলাতে হবে
 হলুদ বক্সে `[ ... ]` চিহ্নিত লেখাগুলো placeholder: ঠিকানা, ফোন, ইমেইল, প্রতিষ্ঠার তথ্য, খবর, অনুদানের হিসাব নম্বর।
