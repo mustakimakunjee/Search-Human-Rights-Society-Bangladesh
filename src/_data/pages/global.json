@@ -1,0 +1,24 @@
+{
+  "en": {
+    "org_name": "Search Human Rights Society Bangladesh",
+    "org_short": "Search Human Rights Society",
+    "org_country": "Bangladesh",
+    "tagline": "Human dignity. Justice. Accountability.",
+    "meta_description": "Search Human Rights Society Bangladesh documents human rights abuses, supports survivors and advocates for justice and accountability across Bangladesh.",
+    "footer_about": "An independent, non-political human rights organization working to protect the dignity, safety and rights of every person in Bangladesh.",
+    "address": "",
+    "office_hours": "",
+    "emergency_text": "If someone's life is in immediate danger, call the national emergency service 999."
+  },
+  "bn": {
+    "org_name": "সার্চ হিউম্যান রাইটস সোসাইটি বাংলাদেশ",
+    "org_short": "সার্চ হিউম্যান রাইটস সোসাইটি",
+    "org_country": "বাংলাদেশ",
+    "tagline": "মানব মর্যাদা। ন্যায়বিচার। জবাবদিহি।",
+    "meta_description": "সার্চ হিউম্যান রাইটস সোসাইটি বাংলাদেশ মানবাধিকার লঙ্ঘনের তথ্য সংগ্রহ করে, ভুক্তভোগীদের পাশে দাঁড়ায় এবং ন্যায়বিচার ও জবাবদিহির পক্ষে কাজ করে।",
+    "footer_about": "একটি স্বাধীন ও অরাজনৈতিক মানবাধিকার সংগঠন, যা বাংলাদেশের প্রতিটি মানুষের মর্যাদা, নিরাপত্তা ও অধিকার রক্ষায় কাজ করে।",
+    "address": "",
+    "office_hours": "",
+    "emergency_text": "কারো জীবন এখনই ঝুঁকিতে থাকলে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে ফোন করুন।"
+  }
+}

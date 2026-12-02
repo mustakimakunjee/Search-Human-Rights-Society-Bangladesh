@@ -1,0 +1,16 @@
+{
+  "name": "search-human-rights-society-bangladesh",
+  "private": true,
+  "description": "Website of Search Human Rights Society Bangladesh",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.2"
+  },
+  "dependencies": {
+    "@sveltia/cms": "0.267.1"
+  },
+  "type": "module"
+}

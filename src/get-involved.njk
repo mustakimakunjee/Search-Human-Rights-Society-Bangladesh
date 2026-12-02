@@ -1,0 +1,44 @@
+---
+layout: layouts/base.njk
+pagination: { data: langs, size: 1, alias: lang }
+slug: "get-involved"
+section: involved
+permalink: "{{ slug | langUrl(lang) }}"
+eleventyComputed:
+  pageTitle: "{{ (pages.involved | loc(lang)).title }}"
+  pageDescription: "{{ (pages.involved | loc(lang)).intro }}"
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- set c = pages.involved | loc(lang) -%}
+{%- set t = strings | loc(lang) -%}
+{%- set g = pages.global | loc(lang) -%}
+{% include "partials/page-hero.njk" %}
+<section class="section">
+  <div class="container involve-grid">
+    <article class="involve reveal">
+      <span class="card-icon">{{ icon("users") }}</span>
+      <h2>{{ c.volunteer_title }}</h2>
+      <p>{{ c.volunteer_text }}</p>
+      <a class="btn btn-green" href="{{ 'contact' | langUrl(lang) }}">{{ c.volunteer_button }}{{ icon("arrow", "icon icon-sm") }}</a>
+    </article>
+    <article class="involve involve-feature reveal" style="--i:1" id="donate">
+      <span class="card-icon">{{ icon("heart") }}</span>
+      <h2>{{ c.donate_title }}</h2>
+      <p>{{ c.donate_text }}</p>
+      {% if c.donate_methods and c.donate_methods.length %}
+      <dl class="donate-list">
+        {%- for m in c.donate_methods %}<div><dt>{{ m.label }}</dt><dd>{{ m.details }}</dd></div>{% endfor %}
+      </dl>
+      {% else %}
+      <p class="note">{{ c.donate_pending }}</p>
+      <a class="btn btn-light" href="{{ 'contact' | langUrl(lang) }}">{{ t.nav_contact }}{{ icon("arrow", "icon icon-sm") }}</a>
+      {% endif %}
+    </article>
+    <article class="involve reveal" style="--i:2">
+      <span class="card-icon">{{ icon("hand") }}</span>
+      <h2>{{ c.partner_title }}</h2>
+      <p>{{ c.partner_text }}</p>
+      <a class="btn btn-green" href="{{ 'contact' | langUrl(lang) }}">{{ c.partner_button }}{{ icon("arrow", "icon icon-sm") }}</a>
+    </article>
+  </div>
+</section>

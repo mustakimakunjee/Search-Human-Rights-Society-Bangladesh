@@ -1,0 +1,26 @@
+{
+  "en": {
+    "title": "Report a Violation",
+    "intro": "If you or someone you know has experienced a human rights violation, tell us. Your report is handled confidentially, and you can choose to stay anonymous.",
+    "promise_title": "Our promise to you",
+    "promises": [
+      { "title": "Confidential", "text": "Your identity and information are protected and never shared without your consent." },
+      { "title": "Free of charge", "text": "Reporting to us and receiving our guidance costs nothing." },
+      { "title": "Independent", "text": "We are non-political and act only in the interest of human rights." }
+    ],
+    "next_title": "What happens next",
+    "next_text": "A member of our team reviews every report. If you leave contact details, we will reach out to understand your situation and discuss how we can help."
+  },
+  "bn": {
+    "title": "অভিযোগ জানান",
+    "intro": "আপনি বা আপনার পরিচিত কেউ মানবাধিকার লঙ্ঘনের শিকার হলে আমাদের জানান। আপনার অভিযোগ গোপনীয়তার সাথে দেখা হবে, এবং চাইলে আপনি পরিচয় গোপন রাখতে পারেন।",
+    "promise_title": "আপনার প্রতি আমাদের প্রতিশ্রুতি",
+    "promises": [
+      { "title": "গোপনীয়", "text": "আপনার পরিচয় ও তথ্য সুরক্ষিত থাকবে, অনুমতি ছাড়া কখনো প্রকাশ করা হবে না।" },
+      { "title": "বিনামূল্যে", "text": "অভিযোগ জানানো ও আমাদের পরামর্শ নেওয়া সম্পূর্ণ বিনামূল্যে।" },
+      { "title": "নিরপেক্ষ", "text": "আমরা অরাজনৈতিক এবং শুধুমাত্র মানবাধিকারের স্বার্থে কাজ করি।" }
+    ],
+    "next_title": "এরপর কী হবে",
+    "next_text": "আমাদের দলের একজন সদস্য প্রতিটি অভিযোগ পর্যালোচনা করেন। আপনি যোগাযোগের তথ্য দিলে আমরা আপনার পরিস্থিতি বুঝতে ও কীভাবে সাহায্য করতে পারি তা আলোচনা করতে যোগাযোগ করব।"
+  }
+}

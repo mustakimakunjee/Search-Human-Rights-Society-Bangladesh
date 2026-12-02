@@ -1,0 +1,30 @@
+{
+  "en": {
+    "title": "Our Work",
+    "intro": "From investigation to legal aid and public advocacy, our programs respond to the most urgent human rights challenges in Bangladesh.",
+    "programs": [
+      { "icon": "scale", "title": "Legal aid & justice", "summary": "Helping survivors access legal advice, representation and the justice system.", "details": "We connect people who cannot afford a lawyer with legal advice and support, and help them understand and navigate their options." },
+      { "icon": "search", "title": "Investigation & documentation", "summary": "Fact-finding on the ground and careful documentation of violations.", "details": "Our teams visit affected areas, speak with witnesses and gather evidence to build accurate, verified records and reports." },
+      { "icon": "shield", "title": "Women's and children's rights", "summary": "Working against gender-based violence, child marriage and child labour.", "details": "We support women and children facing violence and exploitation, and work with communities to prevent abuse." },
+      { "icon": "heart", "title": "Survivor support", "summary": "Emotional, practical and protection support for survivors and families.", "details": "We stay with survivors after the first report, connecting them with counselling, shelter and other services." },
+      { "icon": "book", "title": "Human rights education", "summary": "Workshops and training in schools, colleges and communities.", "details": "We help people understand their rights and how to claim them, building awareness from the grassroots up." },
+      { "icon": "megaphone", "title": "Advocacy & policy", "summary": "Pressing for accountability and lasting policy change.", "details": "We engage authorities, institutions and the media to address systemic problems and protect rights through law and policy." }
+    ],
+    "approach_title": "Our approach",
+    "approach_text": "We put survivors first, act independently and confidentially, and work with partners at every level, from local communities to national institutions."
+  },
+  "bn": {
+    "title": "আমাদের কাজ",
+    "intro": "অনুসন্ধান থেকে আইনি সহায়তা ও জনসচেতনতা পর্যন্ত, আমাদের কার্যক্রম বাংলাদেশের সবচেয়ে জরুরি মানবাধিকার সমস্যাগুলো মোকাবেলা করে।",
+    "programs": [
+      { "icon": "scale", "title": "আইনি সহায়তা ও ন্যায়বিচার", "summary": "ভুক্তভোগীদের আইনি পরামর্শ ও বিচারব্যবস্থায় প্রবেশে সহায়তা।", "details": "যারা আইনজীবী নিয়োগ করতে পারেন না, তাদের আইনি পরামর্শ ও সহায়তার সাথে যুক্ত করি এবং করণীয় বুঝতে সাহায্য করি।" },
+      { "icon": "search", "title": "অনুসন্ধান ও তথ্য সংরক্ষণ", "summary": "সরেজমিন তথ্যানুসন্ধান ও লঙ্ঘনের ঘটনা যত্নের সাথে নথিভুক্তকরণ।", "details": "আমাদের দল ক্ষতিগ্রস্ত এলাকায় গিয়ে সাক্ষীদের সাথে কথা বলে ও প্রমাণ সংগ্রহ করে নির্ভুল প্রতিবেদন তৈরি করে।" },
+      { "icon": "shield", "title": "নারী ও শিশু অধিকার", "summary": "লিঙ্গভিত্তিক সহিংসতা, বাল্যবিবাহ ও শিশুশ্রমের বিরুদ্ধে কাজ।", "details": "সহিংসতা ও শোষণের শিকার নারী ও শিশুদের পাশে দাঁড়াই এবং নির্যাতন প্রতিরোধে সমাজের সাথে কাজ করি।" },
+      { "icon": "heart", "title": "ভুক্তভোগী সহায়তা", "summary": "ভুক্তভোগী ও পরিবারের জন্য মানসিক, বাস্তব ও সুরক্ষা সহায়তা।", "details": "প্রথম অভিযোগের পরেও আমরা পাশে থাকি, কাউন্সেলিং, আশ্রয় ও অন্যান্য সেবার সাথে যুক্ত করি।" },
+      { "icon": "book", "title": "মানবাধিকার শিক্ষা", "summary": "স্কুল, কলেজ ও এলাকায় কর্মশালা ও প্রশিক্ষণ।", "details": "মানুষকে তাদের অধিকার ও তা আদায়ের উপায় বুঝতে সাহায্য করি, তৃণমূল থেকে সচেতনতা গড়ে তুলি।" },
+      { "icon": "megaphone", "title": "অ্যাডভোকেসি ও নীতি", "summary": "জবাবদিহি ও টেকসই নীতিগত পরিবর্তনের দাবি।", "details": "কাঠামোগত সমস্যা সমাধানে কর্তৃপক্ষ, প্রতিষ্ঠান ও গণমাধ্যমের সাথে কাজ করি।" }
+    ],
+    "approach_title": "আমাদের কর্মপদ্ধতি",
+    "approach_text": "আমরা ভুক্তভোগীকে সবার আগে রাখি, স্বাধীনভাবে ও গোপনীয়তার সাথে কাজ করি, এবং স্থানীয় জনগোষ্ঠী থেকে জাতীয় প্রতিষ্ঠান পর্যন্ত সব স্তরের অংশীদারদের সাথে কাজ করি।"
+  }
+}

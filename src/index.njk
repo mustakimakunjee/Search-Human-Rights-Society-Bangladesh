@@ -1,0 +1,144 @@
+---
+layout: layouts/base.njk
+pagination: { data: langs, size: 1, alias: lang }
+slug: ""
+section: home
+permalink: "{{ '' | langUrl(lang) }}"
+eleventyComputed:
+  pageTitle: "{{ (pages.home | loc(lang)).seo_title }}"
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- set c = pages.home | loc(lang) -%}
+{%- set t = strings | loc(lang) -%}
+{%- set w = pages.work | loc(lang) -%}
+{%- set g = pages.global | loc(lang) -%}
+<section class="hero{% if settings.hero_image %} has-image{% endif %}">
+  {% if settings.hero_image %}<img class="hero-img" src="{{ settings.hero_image }}" alt="" fetchpriority="high">{% endif %}
+  <div class="hero-bg" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="grid-lines"></span></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow eyebrow-light reveal">{{ c.hero_eyebrow }}</p>
+      <h1 class="hero-title reveal">{{ c.hero_title }}</h1>
+      <p class="hero-text reveal">{{ c.hero_text }}</p>
+      <div class="hero-actions reveal">
+        <a class="btn btn-red btn-lg" href="{{ 'report' | langUrl(lang) }}">{{ c.hero_cta_primary }}{{ icon("arrow", "icon icon-sm") }}</a>
+        <a class="btn btn-outline-light btn-lg" href="{{ 'get-involved' | langUrl(lang) }}">{{ c.hero_cta_secondary }}</a>
+      </div>
+    </div>
+    <div class="hero-emblem reveal" aria-hidden="true">
+      <span class="emblem-ring"></span>
+      <img src="/assets/img/logo-{{ lang }}.png" alt="" width="320" height="320">
+    </div>
+  </div>
+  <div class="hero-foot container">
+    <p>{{ icon("alert", "icon icon-sm") }} {{ g.emergency_text }}</p>
+  </div>
+</section>
+
+<section class="section mission">
+  <div class="container mission-grid">
+    <div class="reveal">
+      <p class="eyebrow">{{ c.mission_label }}</p>
+      <h2 class="display">{{ c.mission_title }}</h2>
+    </div>
+    <div class="reveal">
+      <p class="lead">{{ c.mission_text }}</p>
+      <a class="link-arrow" href="{{ 'about' | langUrl(lang) }}">{{ t.nav_about }}{{ icon("arrow", "icon icon-sm") }}</a>
+    </div>
+  </div>
+  <div class="container pillars">
+    {%- for p in c.pillars %}
+    <article class="pillar reveal" style="--i: {{ loop.index0 }}">
+      <span class="pillar-num">0{{ loop.index }}</span>
+      <h3>{{ p.title }}</h3>
+      <p>{{ p.text }}</p>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="section section-cream">
+  <div class="container">
+    <div class="section-head">
+      <div class="reveal">
+        <p class="eyebrow">{{ c.focus_label }}</p>
+        <h2 class="display">{{ c.focus_title }}</h2>
+      </div>
+      <p class="section-intro reveal">{{ c.focus_text }}</p>
+    </div>
+    <div class="cards cards-3">
+      {%- for p in w.programs %}{% if loop.index <= 6 %}
+      <a class="card card-link reveal" style="--i: {{ loop.index0 % 3 }}" href="{{ 'our-work' | langUrl(lang) }}#program-{{ loop.index }}">
+        <span class="card-icon">{{ icon(p.icon) }}</span>
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.summary }}</p>
+        <span class="card-more">{{ t.learn_more }}{{ icon("arrow", "icon icon-sm") }}</span>
+      </a>
+      {%- endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="quote-band">
+  <div class="container">
+    <figure class="reveal">
+      <blockquote><p>{{ c.quote_text }}</p></blockquote>
+      <figcaption>{{ c.quote_source }}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="reveal">
+        <p class="eyebrow">{{ c.steps_label }}</p>
+        <h2 class="display">{{ c.steps_title }}</h2>
+      </div>
+    </div>
+    <ol class="steps">
+      {%- for s in c.steps %}
+      <li class="step reveal" style="--i: {{ loop.index0 }}">
+        <span class="step-num">{{ loop.index }}</span>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.text }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container split-cards">
+    <article class="feature feature-dark reveal">
+      <p class="eyebrow eyebrow-light">{{ c.news_label }}</p>
+      <h2>{{ c.news_title }}</h2>
+      <p>{{ c.news_text }}</p>
+      {% if settings.news_url %}
+      <a class="btn btn-light" href="{{ settings.news_url }}" target="_blank" rel="noopener">{{ c.news_button }}{{ icon("external", "icon icon-sm") }}<span class="sr-only"> ({{ t.opens_new_tab }})</span></a>
+      {% else %}
+      <a class="btn btn-light" href="{{ 'news' | langUrl(lang) }}">{{ c.news_button }}{{ icon("arrow", "icon icon-sm") }}</a>
+      {% endif %}
+    </article>
+    <article class="feature feature-red reveal" style="--i: 1">
+      <p class="eyebrow eyebrow-light">{{ c.legal_label }}</p>
+      <h2>{{ c.legal_title }}</h2>
+      <p>{{ c.legal_text }}</p>
+      {% if settings.legal_support_url %}
+      <a class="btn btn-light" href="{{ settings.legal_support_url }}" target="_blank" rel="noopener">{{ c.legal_button }}{{ icon("external", "icon icon-sm") }}<span class="sr-only"> ({{ t.opens_new_tab }})</span></a>
+      {% else %}
+      <a class="btn btn-light" href="{{ 'legal-support' | langUrl(lang) }}">{{ c.legal_button }}{{ icon("arrow", "icon icon-sm") }}</a>
+      {% endif %}
+    </article>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container cta-inner reveal">
+    <div>
+      <h2 class="display">{{ c.cta_title }}</h2>
+      <p>{{ c.cta_text }}</p>
+    </div>
+    <a class="btn btn-red btn-lg" href="{{ 'get-involved' | langUrl(lang) }}">{{ c.cta_button }}{{ icon("arrow", "icon icon-sm") }}</a>
+  </div>
+</section>

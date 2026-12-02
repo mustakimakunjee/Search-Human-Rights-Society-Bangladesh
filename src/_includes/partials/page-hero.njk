@@ -1,0 +1,8 @@
+<section class="page-hero">
+  <div class="page-hero-bg" aria-hidden="true"></div>
+  <div class="container page-hero-inner">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '' | langUrl(lang) }}">{{ t.nav_home }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ c.title }}</span></nav>
+    <h1 class="reveal">{{ c.title }}</h1>
+    {% if c.intro %}<p class="lead reveal">{{ c.intro }}</p>{% endif %}
+  </div>
+</section>

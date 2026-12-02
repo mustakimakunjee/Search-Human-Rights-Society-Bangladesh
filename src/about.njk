@@ -1,0 +1,71 @@
+---
+layout: layouts/base.njk
+pagination: { data: langs, size: 1, alias: lang }
+slug: "about"
+section: about
+permalink: "{{ slug | langUrl(lang) }}"
+eleventyComputed:
+  pageTitle: "{{ (pages.about | loc(lang)).title }}"
+  pageDescription: "{{ (pages.about | loc(lang)).intro }}"
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- set c = pages.about | loc(lang) -%}
+{%- set t = strings | loc(lang) -%}
+{%- set g = pages.global | loc(lang) -%}
+{% include "partials/page-hero.njk" %}
+<section class="section">
+  <div class="container story-grid">
+    <div class="reveal">
+      <p class="eyebrow">{{ g.org_short }}</p>
+      <h2 class="display">{{ c.story_title }}</h2>
+    </div>
+    <div class="prose reveal">{{ c.story_text | paras | safe }}</div>
+  </div>
+</section>
+
+<section class="section section-cream">
+  <div class="container mv-grid">
+    <article class="mv reveal"><span class="mv-icon">{{ icon("globe") }}</span><h2>{{ c.mission_title }}</h2><p>{{ c.mission_text }}</p></article>
+    <article class="mv mv-dark reveal" style="--i:1"><span class="mv-icon">{{ icon("hand") }}</span><h2>{{ c.vision_title }}</h2><p>{{ c.vision_text }}</p></article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2 class="display reveal">{{ c.values_title }}</h2></div>
+    <div class="pillars pillars-values">
+      {%- for v in c.values %}
+      <article class="pillar reveal" style="--i: {{ loop.index0 }}"><span class="pillar-num">0{{ loop.index }}</span><h3>{{ v.title }}</h3><p>{{ v.text }}</p></article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{% if c.history_text or c.registration_text %}
+<section class="section section-cream">
+  <div class="container story-grid">
+    <h2 class="display reveal">{{ c.history_title }}</h2>
+    <div class="prose reveal">
+      {{ c.history_text | paras | safe }}
+      {% if c.registration_text %}<p class="note">{{ c.registration_text }}</p>{% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if c.team and c.team.length %}
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2 class="display reveal">{{ c.team_title }}</h2>{% if c.team_text %}<p class="section-intro reveal">{{ c.team_text }}</p>{% endif %}</div>
+    <div class="team">
+      {%- for m in c.team %}
+      <article class="member reveal" style="--i: {{ loop.index0 % 4 }}">
+        {% if m.photo %}<img src="{{ m.photo }}" alt="{{ m.name }}" loading="lazy" width="320" height="380">{% else %}<span class="member-ph" aria-hidden="true">{{ icon("users") }}</span>{% endif %}
+        <h3>{{ m.name }}</h3>
+        <p>{{ m.role }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
