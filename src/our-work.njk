@@ -1,0 +1,39 @@
+---
+layout: layouts/base.njk
+pagination: { data: langs, size: 1, alias: lang }
+slug: "our-work"
+section: work
+permalink: "{{ slug | langUrl(lang) }}"
+eleventyComputed:
+  pageTitle: "{{ (pages.work | loc(lang)).title }}"
+  pageDescription: "{{ (pages.work | loc(lang)).intro }}"
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- set c = pages.work | loc(lang) -%}
+{%- set t = strings | loc(lang) -%}
+{%- set g = pages.global | loc(lang) -%}
+{% include "partials/page-hero.njk" %}
+<section class="section">
+  <div class="container programs">
+    {%- for p in c.programs %}
+    <article class="program reveal" id="program-{{ loop.index }}">
+      <span class="program-icon">{{ icon(p.icon) }}</span>
+      <div>
+        <p class="program-num">0{{ loop.index }}</p>
+        <h2>{{ p.title }}</h2>
+        <p class="program-summary">{{ p.summary }}</p>
+        {% if p.details %}<p>{{ p.details }}</p>{% endif %}
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+<section class="quote-band">
+  <div class="container"><figure class="reveal"><figcaption class="fig-label">{{ c.approach_title }}</figcaption><blockquote><p class="small-quote">{{ c.approach_text }}</p></blockquote></figure></div>
+</section>
+<section class="cta-band">
+  <div class="container cta-inner reveal">
+    <div><h2 class="display">{{ t.nav_report }}</h2><p>{{ g.emergency_text }}</p></div>
+    <a class="btn btn-red btn-lg" href="{{ 'report' | langUrl(lang) }}">{{ t.nav_report }}{{ icon("arrow", "icon icon-sm") }}</a>
+  </div>
+</section>

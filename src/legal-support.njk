@@ -1,0 +1,27 @@
+---
+layout: layouts/base.njk
+pagination: { data: langs, size: 1, alias: lang }
+slug: "legal-support"
+section: legal
+permalink: "{{ slug | langUrl(lang) }}"
+eleventyComputed:
+  pageTitle: "{{ (pages.legal | loc(lang)).title }}"
+  pageDescription: "{{ (pages.legal | loc(lang)).intro }}"
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- set c = pages.legal | loc(lang) -%}
+{%- set t = strings | loc(lang) -%}
+{%- set g = pages.global | loc(lang) -%}
+{% include "partials/page-hero.njk" %}
+<section class="section">
+  <div class="container soon reveal">
+    <span class="soon-badge">{{ t.coming_soon }}</span>
+    {% if settings.legal_support_url %}<a class="btn btn-green btn-lg" href="{{ settings.legal_support_url }}" target="_blank" rel="noopener">{{ c.title }}{{ icon("external", "icon icon-sm") }}</a>{% endif %}
+    <p class="lead">{{ c.follow_text }}</p>
+    <div class="soon-actions">
+      {% if "legal" == "news" and settings.facebook %}<a class="btn btn-green" href="{{ settings.facebook }}" target="_blank" rel="noopener">{{ icon("facebook", "icon icon-sm") }} Facebook</a>{% endif %}
+      <a class="btn btn-red" href="{{ 'report' | langUrl(lang) }}">{{ t.nav_report }}</a>
+      <a class="btn btn-outline" href="{{ 'contact' | langUrl(lang) }}">{{ t.nav_contact }}</a>
+    </div>
+  </div>
+</section>

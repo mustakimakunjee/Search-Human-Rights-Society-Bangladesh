@@ -1,0 +1,48 @@
+{
+  "en": {
+    "title": "About Us",
+    "intro": "We are an independent, non-political and non-profit human rights organization working for the dignity, safety and rights of every person in Bangladesh.",
+    "story_title": "Who we are",
+    "story_text": "Search Human Rights Society Bangladesh was founded on a simple belief: every person deserves equal dignity and rights, regardless of ethnicity, religion, gender, belief or social status.\n\nWe work alongside survivors, communities, lawyers and civil society to document abuses, provide support and press for justice and accountability.",
+    "mission_title": "Mission",
+    "mission_text": "To prevent human rights violations, support those affected, and build a culture of rights awareness and accountability across Bangladesh.",
+    "vision_title": "Vision",
+    "vision_text": "A Bangladesh where every person lives in safety and dignity, with equal access to justice.",
+    "values_title": "Our values",
+    "values": [
+      { "title": "Independence", "text": "We are non-political and impartial. Our only side is the side of human rights." },
+      { "title": "Confidentiality", "text": "We protect the identity and safety of everyone who trusts us with their story." },
+      { "title": "Integrity", "text": "We verify facts carefully and report them honestly." },
+      { "title": "Dignity first", "text": "Survivors are at the centre of everything we do." }
+    ],
+    "history_title": "Our history",
+    "history_text": "",
+    "registration_text": "",
+    "team_title": "Leadership",
+    "team_text": "",
+    "team": []
+  },
+  "bn": {
+    "title": "আমাদের সম্পর্কে",
+    "intro": "আমরা একটি স্বাধীন, অরাজনৈতিক ও অলাভজনক মানবাধিকার সংগঠন, যা বাংলাদেশের প্রতিটি মানুষের মর্যাদা, নিরাপত্তা ও অধিকার রক্ষায় কাজ করে।",
+    "story_title": "আমরা কারা",
+    "story_text": "সার্চ হিউম্যান রাইটস সোসাইটি বাংলাদেশ একটি সহজ বিশ্বাস থেকে প্রতিষ্ঠিত: জাতি, ধর্ম, লিঙ্গ, বিশ্বাস বা সামাজিক অবস্থান নির্বিশেষে প্রত্যেক মানুষ সমান মর্যাদা ও অধিকারের দাবিদার।\n\nআমরা ভুক্তভোগী, স্থানীয় জনগোষ্ঠী, আইনজীবী ও নাগরিক সমাজের সাথে মিলে লঙ্ঘনের তথ্য সংগ্রহ করি, সহায়তা দিই এবং ন্যায়বিচার ও জবাবদিহির দাবি তুলি।",
+    "mission_title": "লক্ষ্য",
+    "mission_text": "মানবাধিকার লঙ্ঘন প্রতিরোধ, ক্ষতিগ্রস্তদের সহায়তা এবং বাংলাদেশজুড়ে অধিকার সচেতনতা ও জবাবদিহির সংস্কৃতি গড়ে তোলা।",
+    "vision_title": "স্বপ্ন",
+    "vision_text": "এমন একটি বাংলাদেশ, যেখানে প্রত্যেক মানুষ নিরাপদে ও মর্যাদার সাথে বাঁচে এবং সমানভাবে ন্যায়বিচার পায়।",
+    "values_title": "আমাদের মূল্যবোধ",
+    "values": [
+      { "title": "স্বাধীনতা", "text": "আমরা অরাজনৈতিক ও নিরপেক্ষ। আমাদের একমাত্র পক্ষ মানবাধিকার।" },
+      { "title": "গোপনীয়তা", "text": "যারা আমাদের উপর ভরসা করে তথ্য দেন, তাদের পরিচয় ও নিরাপত্তা আমরা রক্ষা করি।" },
+      { "title": "সততা", "text": "আমরা যত্নের সাথে তথ্য যাচাই করি এবং সৎভাবে তুলে ধরি।" },
+      { "title": "মর্যাদা সবার আগে", "text": "আমাদের সব কাজের কেন্দ্রে থাকেন ভুক্তভোগীরা।" }
+    ],
+    "history_title": "আমাদের ইতিহাস",
+    "history_text": "",
+    "registration_text": "",
+    "team_title": "নেতৃত্ব",
+    "team_text": "",
+    "team": []
+  }
+}

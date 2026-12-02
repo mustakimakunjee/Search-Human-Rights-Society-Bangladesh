@@ -1,0 +1,60 @@
+---
+layout: layouts/base.njk
+pagination: { data: langs, size: 1, alias: lang }
+slug: "contact"
+section: contact
+permalink: "{{ slug | langUrl(lang) }}"
+eleventyComputed:
+  pageTitle: "{{ (pages.contact | loc(lang)).title }}"
+  pageDescription: "{{ (pages.contact | loc(lang)).intro }}"
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- set c = pages.contact | loc(lang) -%}
+{%- set t = strings | loc(lang) -%}
+{%- set g = pages.global | loc(lang) -%}
+{% include "partials/page-hero.njk" %}
+<section class="section">
+  <div class="container contact-grid">
+    <div class="contact-cards">
+      {%- set rows = [
+        { i: "pin", label: t.address_label, value: g.address },
+        { i: "phone", label: t.phone_label, value: settings.phone, href: "tel:" + (settings.phone | replace(" ", "")) },
+        { i: "mail", label: t.email_label, value: settings.email, href: "mailto:" + settings.email },
+        { i: "clock", label: t.hours_label, value: g.office_hours }
+      ] %}
+      {%- for r in rows %}
+      <div class="contact-card reveal" style="--i: {{ loop.index0 }}">
+        <span class="contact-icon">{{ icon(r.i) }}</span>
+        <div>
+          <p class="contact-label">{{ r.label }}</p>
+          {% if r.value %}{% if r.href %}<a href="{{ r.href }}">{{ r.value }}</a>{% else %}<p>{{ r.value }}</p>{% endif %}{% else %}<p class="muted">{{ t.contact_pending }}</p>{% endif %}
+        </div>
+      </div>
+      {%- endfor %}
+      {% if settings.facebook %}
+      <a class="contact-card contact-card-link reveal" href="{{ settings.facebook }}" target="_blank" rel="noopener">
+        <span class="contact-icon">{{ icon("facebook") }}</span>
+        <div><p class="contact-label">Facebook</p><p>{{ settings.facebook | replace("https://www.", "") }}</p></div>
+      </a>
+      {% endif %}
+      <div class="alert alert-compact reveal" role="note">{{ icon("alert") }}<p>{{ g.emergency_text }}</p></div>
+    </div>
+
+    <form class="form panel reveal" data-form data-endpoint="{{ settings.form_endpoint }}" data-msg-required="{{ t.form_required }}" data-msg-sending="{{ t.form_sending }}" data-msg-success="{{ t.form_success }}" data-msg-error="{{ t.form_error }}" data-msg-not-connected="{{ t.form_not_connected }}" novalidate>
+      <h2 class="h3">{{ c.form_title }}</h2>
+      <input type="hidden" name="form" value="contact">
+      <input type="hidden" name="language" value="{{ lang }}">
+      <div class="field-row">
+        <div class="field"><label for="c-name">{{ t.form_name }} <span class="req" aria-hidden="true">*</span></label><input id="c-name" name="name" type="text" required autocomplete="name"></div>
+        <div class="field"><label for="c-contact">{{ t.form_contact }} <span class="req" aria-hidden="true">*</span></label><input id="c-contact" name="contact" type="text" required autocomplete="email"></div>
+      </div>
+      <div class="field"><label for="c-subject">{{ t.form_subject }}</label><input id="c-subject" name="_subject" type="text"></div>
+      <div class="field"><label for="c-msg">{{ t.form_message }} <span class="req" aria-hidden="true">*</span></label><textarea id="c-msg" name="message" rows="6" required></textarea></div>
+      <button class="btn btn-green btn-lg" type="submit">{{ t.form_send }}{{ icon("arrow", "icon icon-sm") }}</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  {% if settings.map_embed_url %}
+  <div class="container map reveal"><iframe src="{{ settings.map_embed_url }}" title="{{ t.address_label }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  {% endif %}
+</section>

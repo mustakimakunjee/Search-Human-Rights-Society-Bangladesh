@@ -1,0 +1,30 @@
+{
+  "en": {
+    "title": "Get Involved",
+    "intro": "Human rights are protected by people who choose to act. Here is how you can stand with us.",
+    "volunteer_title": "Volunteer",
+    "volunteer_text": "Lawyers, students, journalists, researchers and community workers: your time and skills can change lives. Join our network of volunteers.",
+    "volunteer_button": "Contact us to volunteer",
+    "donate_title": "Donate",
+    "donate_text": "Your donation funds legal aid for survivors, field investigations and rights education. Every contribution matters.",
+    "donate_methods": [],
+    "donate_pending": "Donation details will be published here soon. Please contact us to support our work.",
+    "partner_title": "Partner with us",
+    "partner_text": "We welcome partnerships with organizations, institutions and businesses that share our commitment to human rights.",
+    "partner_button": "Start a conversation"
+  },
+  "bn": {
+    "title": "যুক্ত হোন",
+    "intro": "মানবাধিকার রক্ষা করেন সেই মানুষেরা, যারা এগিয়ে আসেন। আপনি যেভাবে আমাদের পাশে দাঁড়াতে পারেন।",
+    "volunteer_title": "স্বেচ্ছাসেবক হোন",
+    "volunteer_text": "আইনজীবী, শিক্ষার্থী, সাংবাদিক, গবেষক ও সমাজকর্মী: আপনার সময় ও দক্ষতা মানুষের জীবন বদলে দিতে পারে। আমাদের স্বেচ্ছাসেবক দলে যোগ দিন।",
+    "volunteer_button": "স্বেচ্ছাসেবক হতে যোগাযোগ করুন",
+    "donate_title": "অনুদান দিন",
+    "donate_text": "আপনার অনুদান ভুক্তভোগীদের আইনি সহায়তা, মাঠপর্যায়ের অনুসন্ধান ও অধিকার শিক্ষায় ব্যয় হয়। প্রতিটি অবদান গুরুত্বপূর্ণ।",
+    "donate_methods": [],
+    "donate_pending": "অনুদানের তথ্য শীঘ্রই এখানে প্রকাশ করা হবে। আমাদের কাজে সহায়তা করতে যোগাযোগ করুন।",
+    "partner_title": "অংশীদার হোন",
+    "partner_text": "মানবাধিকারের প্রতি একই অঙ্গীকারে বিশ্বাসী সংগঠন, প্রতিষ্ঠান ও ব্যবসার সাথে অংশীদারিত্বকে আমরা স্বাগত জানাই।",
+    "partner_button": "আলোচনা শুরু করুন"
+  }
+}

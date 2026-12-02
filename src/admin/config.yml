@@ -1,0 +1,305 @@
+# Admin panel: https://<your-site>/admin/
+# Sign in with GitHub (choose "Sign In with Token" and paste a GitHub token
+# that can write to this repository). Every save becomes a commit, and
+# Vercel publishes the change automatically within about a minute.
+backend:
+  name: github
+  repo: mustakimakunjee/Search-Human-Rights-Society-Bangladesh
+  branch: defaultbranch
+  commit_messages:
+    update: "Update {{collection}} “{{slug}}” from admin panel"
+    uploadMedia: "Upload “{{path}}” from admin panel"
+    deleteMedia: "Delete “{{path}}” from admin panel"
+
+site_url: https://search-human-rights-society-banglad-two.vercel.app
+display_url: https://search-human-rights-society-banglad-two.vercel.app
+logo_url: /assets/img/logo-en.png
+media_folder: src/assets/uploads
+public_folder: /assets/uploads
+
+i18n:
+  structure: single_file
+  locales: [en, bn]
+  default_locale: en
+
+collections:
+  # ------------------------------------------------------------------
+  - name: settings
+    label: "⚙️ Site settings & links"
+    editor: { preview: false }
+    files:
+      - name: settings
+        label: "Links, contact details & forms"
+        file: src/_data/settings.json
+        fields:
+          - { name: site_url, label: "Website address", widget: string, hint: "The live address of this website." }
+          - { name: news_url, label: "News portal link", widget: string, required: false, hint: "Full link to the news portal website (https://…). Leave empty to show a “coming soon” page." }
+          - { name: legal_support_url, label: "Legal Support Center link", widget: string, required: false, hint: "Full link to the Legal Support Center website (https://…). Leave empty to show a “coming soon” page." }
+          - { name: phone, label: "Phone", widget: string, required: false }
+          - { name: whatsapp, label: "WhatsApp", widget: string, required: false }
+          - { name: email, label: "Email", widget: string, required: false }
+          - { name: facebook, label: "Facebook page", widget: string, required: false }
+          - { name: youtube, label: "YouTube channel", widget: string, required: false }
+          - { name: x_twitter, label: "X (Twitter)", widget: string, required: false }
+          - { name: linkedin, label: "LinkedIn", widget: string, required: false }
+          - { name: hero_image, label: "Home page background photo", widget: image, required: false, hint: "Optional. A wide, high-quality photo. Text stays readable on top of it." }
+          - { name: map_embed_url, label: "Google Maps embed link", widget: string, required: false, hint: "Optional. In Google Maps: Share → Embed a map → copy only the src=\"…\" link." }
+          - { name: form_endpoint, label: "Form endpoint", widget: string, required: false, hint: "Where the Report and Contact forms send messages (for example a Formspree form URL). Leave empty and the forms will not send anything." }
+          - { name: developer_name, label: "Developer credit name", widget: string, required: false }
+          - { name: developer_url, label: "Developer credit link", widget: string, required: false }
+
+  # ------------------------------------------------------------------
+  - name: pages
+    label: "📄 Pages"
+    i18n: true
+    files:
+      - name: global
+        label: "Organization (name, footer, address)"
+        file: src/_data/pages/global.json
+        i18n: true
+        fields:
+          - { name: org_name, label: "Full name", widget: string, i18n: true }
+          - { name: org_short, label: "Short name (header)", widget: string, i18n: true }
+          - { name: org_country, label: "Country line (header)", widget: string, i18n: true }
+          - { name: tagline, label: "Tagline", widget: string, i18n: true }
+          - { name: meta_description, label: "Search engine description", widget: text, i18n: true }
+          - { name: footer_about, label: "Footer description", widget: text, i18n: true }
+          - { name: address, label: "Office address", widget: text, required: false, i18n: true }
+          - { name: office_hours, label: "Office hours", widget: string, required: false, i18n: true }
+          - { name: emergency_text, label: "Emergency notice", widget: text, i18n: true }
+
+      - name: home
+        label: "Home"
+        file: src/_data/pages/home.json
+        i18n: true
+        fields:
+          - { name: seo_title, label: "Browser tab title", widget: string, i18n: true }
+          - { name: hero_eyebrow, label: "Hero: small heading", widget: string, i18n: true }
+          - { name: hero_title, label: "Hero: main heading", widget: text, i18n: true }
+          - { name: hero_text, label: "Hero: text", widget: text, i18n: true }
+          - { name: hero_cta_primary, label: "Hero: red button", widget: string, i18n: true }
+          - { name: hero_cta_secondary, label: "Hero: second button", widget: string, i18n: true }
+          - { name: mission_label, label: "Mission: small heading", widget: string, i18n: true }
+          - { name: mission_title, label: "Mission: heading", widget: string, i18n: true }
+          - { name: mission_text, label: "Mission: text", widget: text, i18n: true }
+          - name: pillars
+            label: "Mission pillars"
+            widget: list
+            i18n: true
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+          - { name: focus_label, label: "Our work: small heading", widget: string, i18n: true }
+          - { name: focus_title, label: "Our work: heading", widget: string, i18n: true }
+          - { name: focus_text, label: "Our work: text", widget: text, i18n: true }
+          - { name: focus_button, label: "Our work: button", widget: string, i18n: true }
+          - { name: quote_text, label: "Quote", widget: text, i18n: true }
+          - { name: quote_source, label: "Quote source", widget: string, i18n: true }
+          - { name: steps_label, label: "How we help: small heading", widget: string, i18n: true }
+          - { name: steps_title, label: "How we help: heading", widget: string, i18n: true }
+          - name: steps
+            label: "How we help: steps"
+            widget: list
+            i18n: true
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+          - { name: news_label, label: "News box: small heading", widget: string, i18n: true }
+          - { name: news_title, label: "News box: heading", widget: string, i18n: true }
+          - { name: news_text, label: "News box: text", widget: text, i18n: true }
+          - { name: news_button, label: "News box: button", widget: string, i18n: true }
+          - { name: legal_label, label: "Legal box: small heading", widget: string, i18n: true }
+          - { name: legal_title, label: "Legal box: heading", widget: string, i18n: true }
+          - { name: legal_text, label: "Legal box: text", widget: text, i18n: true }
+          - { name: legal_button, label: "Legal box: button", widget: string, i18n: true }
+          - { name: cta_title, label: "Bottom banner: heading", widget: string, i18n: true }
+          - { name: cta_text, label: "Bottom banner: text", widget: text, i18n: true }
+          - { name: cta_button, label: "Bottom banner: button", widget: string, i18n: true }
+
+      - name: about
+        label: "About Us"
+        file: src/_data/pages/about.json
+        i18n: true
+        fields:
+          - { name: title, label: "Page title", widget: string, i18n: true }
+          - { name: intro, label: "Intro", widget: text, i18n: true }
+          - { name: story_title, label: "Story: heading", widget: string, i18n: true }
+          - { name: story_text, label: "Story: text", widget: text, i18n: true, hint: "Leave an empty line between paragraphs." }
+          - { name: mission_title, label: "Mission: heading", widget: string, i18n: true }
+          - { name: mission_text, label: "Mission: text", widget: text, i18n: true }
+          - { name: vision_title, label: "Vision: heading", widget: string, i18n: true }
+          - { name: vision_text, label: "Vision: text", widget: text, i18n: true }
+          - { name: values_title, label: "Values: heading", widget: string, i18n: true }
+          - name: values
+            label: "Values"
+            widget: list
+            i18n: true
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+          - { name: history_title, label: "History: heading", widget: string, i18n: true }
+          - { name: history_text, label: "History: text", widget: text, required: false, i18n: true, hint: "Founding year and story. The section stays hidden while empty." }
+          - { name: registration_text, label: "Registration details", widget: string, required: false, i18n: true }
+          - { name: team_title, label: "Team: heading", widget: string, i18n: true }
+          - { name: team_text, label: "Team: intro", widget: text, required: false, i18n: true }
+          - name: team
+            label: "Team members"
+            widget: list
+            required: false
+            i18n: true
+            hint: "The team section stays hidden while this list is empty."
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: role, label: Role, widget: string }
+              - { name: photo, label: Photo, widget: image, required: false }
+
+      - name: work
+        label: "Our Work"
+        file: src/_data/pages/work.json
+        i18n: true
+        fields:
+          - { name: title, label: "Page title", widget: string, i18n: true }
+          - { name: intro, label: "Intro", widget: text, i18n: true }
+          - name: programs
+            label: "Programs"
+            widget: list
+            i18n: true
+            hint: "The first six also appear on the home page."
+            fields:
+              - { name: icon, label: Icon, widget: select, options: [scale, search, shield, heart, book, megaphone, users, hand, globe] }
+              - { name: title, label: Title, widget: string }
+              - { name: summary, label: "Short summary", widget: text }
+              - { name: details, label: "More details", widget: text, required: false }
+          - { name: approach_title, label: "Approach: heading", widget: string, i18n: true }
+          - { name: approach_text, label: "Approach: text", widget: text, i18n: true }
+
+      - name: report
+        label: "Report a Violation"
+        file: src/_data/pages/report.json
+        i18n: true
+        fields:
+          - { name: title, label: "Page title", widget: string, i18n: true }
+          - { name: intro, label: "Intro", widget: text, i18n: true }
+          - { name: promise_title, label: "Promises: heading", widget: string, i18n: true }
+          - name: promises
+            label: "Promises"
+            widget: list
+            i18n: true
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+          - { name: next_title, label: "What happens next: heading", widget: string, i18n: true }
+          - { name: next_text, label: "What happens next: text", widget: text, i18n: true }
+
+      - name: involved
+        label: "Get Involved"
+        file: src/_data/pages/involved.json
+        i18n: true
+        fields:
+          - { name: title, label: "Page title", widget: string, i18n: true }
+          - { name: intro, label: "Intro", widget: text, i18n: true }
+          - { name: volunteer_title, label: "Volunteer: heading", widget: string, i18n: true }
+          - { name: volunteer_text, label: "Volunteer: text", widget: text, i18n: true }
+          - { name: volunteer_button, label: "Volunteer: button", widget: string, i18n: true }
+          - { name: donate_title, label: "Donate: heading", widget: string, i18n: true }
+          - { name: donate_text, label: "Donate: text", widget: text, i18n: true }
+          - name: donate_methods
+            label: "Donation methods"
+            widget: list
+            required: false
+            i18n: true
+            hint: "For example: Bank account, bKash, Nagad."
+            fields:
+              - { name: label, label: "Method", widget: string }
+              - { name: details, label: "Details", widget: text }
+          - { name: donate_pending, label: "Donate: text shown while no methods are listed", widget: text, i18n: true }
+          - { name: partner_title, label: "Partner: heading", widget: string, i18n: true }
+          - { name: partner_text, label: "Partner: text", widget: text, i18n: true }
+          - { name: partner_button, label: "Partner: button", widget: string, i18n: true }
+
+      - name: contact
+        label: "Contact"
+        file: src/_data/pages/contact.json
+        i18n: true
+        fields:
+          - { name: title, label: "Page title", widget: string, i18n: true }
+          - { name: intro, label: "Intro", widget: text, i18n: true }
+          - { name: form_title, label: "Form heading", widget: string, i18n: true }
+
+      - name: news
+        label: "News (coming soon page)"
+        file: src/_data/pages/news.json
+        i18n: true
+        fields:
+          - { name: title, label: "Page title", widget: string, i18n: true }
+          - { name: intro, label: "Intro", widget: text, i18n: true }
+          - { name: follow_text, label: "Extra text", widget: text, i18n: true }
+
+      - name: legal
+        label: "Legal Support Center (coming soon page)"
+        file: src/_data/pages/legal.json
+        i18n: true
+        fields:
+          - { name: title, label: "Page title", widget: string, i18n: true }
+          - { name: intro, label: "Intro", widget: text, i18n: true }
+          - { name: follow_text, label: "Extra text", widget: text, i18n: true }
+
+  # ------------------------------------------------------------------
+  - name: interface
+    label: "🔤 Menu, buttons & form text"
+    i18n: true
+    files:
+      - name: strings
+        label: "Interface text"
+        file: src/_data/strings.json
+        i18n: true
+        fields:
+          - { name: nav_home, label: "Menu: Home", widget: string, i18n: true }
+          - { name: nav_about, label: "Menu: About", widget: string, i18n: true }
+          - { name: nav_work, label: "Menu: Our Work", widget: string, i18n: true }
+          - { name: nav_news, label: "Menu: News", widget: string, i18n: true }
+          - { name: nav_legal, label: "Menu: Legal Support Center", widget: string, i18n: true }
+          - { name: nav_involved, label: "Menu: Get Involved", widget: string, i18n: true }
+          - { name: nav_contact, label: "Menu: Contact", widget: string, i18n: true }
+          - { name: nav_report, label: "Menu: Report button", widget: string, i18n: true }
+          - { name: lang_switch, label: "Language button", widget: string, i18n: true }
+          - { name: lang_switch_label, label: "Language button (screen readers)", widget: string, i18n: true }
+          - { name: skip, label: "Skip link", widget: string, i18n: true }
+          - { name: menu, label: "Menu", widget: string, i18n: true }
+          - { name: close, label: "Close menu", widget: string, i18n: true }
+          - { name: opens_new_tab, label: "“Opens in new tab”", widget: string, i18n: true }
+          - { name: learn_more, label: "Learn more", widget: string, i18n: true }
+          - { name: form_name, label: "Form: name", widget: string, i18n: true }
+          - { name: form_name_optional, label: "Form: name (optional)", widget: string, i18n: true }
+          - { name: form_contact, label: "Form: phone or email", widget: string, i18n: true }
+          - { name: form_contact_optional, label: "Form: phone or email (optional)", widget: string, i18n: true }
+          - { name: form_district, label: "Form: district", widget: string, i18n: true }
+          - { name: form_date, label: "Form: date", widget: string, i18n: true }
+          - { name: form_type, label: "Form: type", widget: string, i18n: true }
+          - { name: form_type_choose, label: "Form: type placeholder", widget: string, i18n: true }
+          - { name: form_type_options, label: "Form: violation types", widget: list, i18n: true }
+          - { name: form_details, label: "Form: details", widget: string, i18n: true }
+          - { name: form_details_hint, label: "Form: details hint", widget: text, i18n: true }
+          - { name: form_anon, label: "Form: anonymous", widget: string, i18n: true }
+          - { name: form_consent, label: "Form: consent", widget: text, i18n: true }
+          - { name: form_submit_report, label: "Form: submit report", widget: string, i18n: true }
+          - { name: form_subject, label: "Form: subject", widget: string, i18n: true }
+          - { name: form_message, label: "Form: message", widget: string, i18n: true }
+          - { name: form_send, label: "Form: send", widget: string, i18n: true }
+          - { name: form_required, label: "Form: required fields message", widget: string, i18n: true }
+          - { name: form_sending, label: "Form: sending", widget: string, i18n: true }
+          - { name: form_success, label: "Form: success", widget: text, i18n: true }
+          - { name: form_error, label: "Form: error", widget: text, i18n: true }
+          - { name: form_not_connected, label: "Form: not connected", widget: text, i18n: true }
+          - { name: footer_explore, label: "Footer: pages heading", widget: string, i18n: true }
+          - { name: footer_contact, label: "Footer: contact heading", widget: string, i18n: true }
+          - { name: footer_follow, label: "Footer: follow heading", widget: string, i18n: true }
+          - { name: footer_rights, label: "Footer: rights", widget: string, i18n: true }
+          - { name: footer_developed, label: "Footer: developer credit", widget: string, i18n: true }
+          - { name: contact_pending, label: "Contact: details pending", widget: string, i18n: true }
+          - { name: address_label, label: "Label: address", widget: string, i18n: true }
+          - { name: phone_label, label: "Label: phone", widget: string, i18n: true }
+          - { name: email_label, label: "Label: email", widget: string, i18n: true }
+          - { name: hours_label, label: "Label: hours", widget: string, i18n: true }
+          - { name: emergency_label, label: "Label: emergency", widget: string, i18n: true }
+          - { name: coming_soon, label: "Label: coming soon", widget: string, i18n: true }

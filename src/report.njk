@@ -1,0 +1,63 @@
+---
+layout: layouts/base.njk
+pagination: { data: langs, size: 1, alias: lang }
+slug: "report"
+section: report
+permalink: "{{ slug | langUrl(lang) }}"
+eleventyComputed:
+  pageTitle: "{{ (pages.report | loc(lang)).title }}"
+  pageDescription: "{{ (pages.report | loc(lang)).intro }}"
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- set c = pages.report | loc(lang) -%}
+{%- set t = strings | loc(lang) -%}
+{%- set g = pages.global | loc(lang) -%}
+{% include "partials/page-hero.njk" %}
+<section class="section">
+  <div class="container report-grid">
+    <aside class="report-aside">
+      <div class="alert reveal" role="note">
+        {{ icon("alert") }}
+        <div><strong>{{ t.emergency_label }}</strong><p>{{ g.emergency_text }}</p><a class="btn btn-red btn-sm" href="tel:999">{{ icon("phone", "icon icon-sm") }} 999</a></div>
+      </div>
+      <h2 class="h3 reveal">{{ c.promise_title }}</h2>
+      <ul class="promise-list">
+        {%- for p in c.promises %}
+        <li class="reveal">{{ icon("lock" if loop.first else "check") }}<div><strong>{{ p.title }}</strong><p>{{ p.text }}</p></div></li>
+        {%- endfor %}
+      </ul>
+      <h2 class="h3 reveal">{{ c.next_title }}</h2>
+      <p class="reveal">{{ c.next_text }}</p>
+    </aside>
+
+    <form class="form panel reveal" data-form data-endpoint="{{ settings.form_endpoint }}" data-msg-required="{{ t.form_required }}" data-msg-sending="{{ t.form_sending }}" data-msg-success="{{ t.form_success }}" data-msg-error="{{ t.form_error }}" data-msg-not-connected="{{ t.form_not_connected }}" novalidate>
+      <input type="hidden" name="_subject" value="New human rights violation report">
+      <input type="hidden" name="form" value="report">
+      <input type="hidden" name="language" value="{{ lang }}">
+      <div class="field-row">
+        <div class="field"><label for="r-name">{{ t.form_name_optional }}</label><input id="r-name" name="name" type="text" autocomplete="name"></div>
+        <div class="field"><label for="r-contact">{{ t.form_contact_optional }}</label><input id="r-contact" name="contact" type="text" autocomplete="email"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="r-district">{{ t.form_district }}</label><input id="r-district" name="district" type="text"></div>
+        <div class="field"><label for="r-date">{{ t.form_date }}</label><input id="r-date" name="incident_date" type="date"></div>
+      </div>
+      <div class="field">
+        <label for="r-type">{{ t.form_type }}</label>
+        <select id="r-type" name="type">
+          <option value="">{{ t.form_type_choose }}</option>
+          {%- for o in t.form_type_options %}<option>{{ o }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="r-details">{{ t.form_details }} <span class="req" aria-hidden="true">*</span></label>
+        <p class="hint" id="r-details-hint">{{ t.form_details_hint }}</p>
+        <textarea id="r-details" name="details" rows="7" required aria-describedby="r-details-hint"></textarea>
+      </div>
+      <label class="check"><input type="checkbox" name="anonymous" value="yes"><span>{{ t.form_anon }}</span></label>
+      <label class="check"><input type="checkbox" name="consent" value="yes" required><span>{{ t.form_consent }} <span class="req" aria-hidden="true">*</span></span></label>
+      <button class="btn btn-red btn-lg" type="submit">{{ t.form_submit_report }}{{ icon("arrow", "icon icon-sm") }}</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>

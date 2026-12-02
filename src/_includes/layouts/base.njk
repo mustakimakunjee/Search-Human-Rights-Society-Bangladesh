@@ -1,0 +1,124 @@
+{%- from "partials/icons.njk" import icon -%}
+{%- set g = pages.global | loc(lang) -%}
+{%- set t = strings | loc(lang) -%}
+{%- set other = "bn" if lang == "en" else "en" -%}
+{%- set logo = "/assets/img/logo-" + lang + ".png" -%}
+{%- set fullTitle = (pageTitle + " | " + g.org_name) if pageTitle else g.org_name -%}
+{%- set nav = [
+  { key: "about", label: t.nav_about, href: "about" | langUrl(lang) },
+  { key: "work", label: t.nav_work, href: "our-work" | langUrl(lang) },
+  { key: "news", label: t.nav_news, href: settings.news_url or ("news" | langUrl(lang)), ext: settings.news_url },
+  { key: "legal", label: t.nav_legal, href: settings.legal_support_url or ("legal-support" | langUrl(lang)), ext: settings.legal_support_url },
+  { key: "involved", label: t.nav_involved, href: "get-involved" | langUrl(lang) },
+  { key: "contact", label: t.nav_contact, href: "contact" | langUrl(lang) }
+] -%}
+<!doctype html>
+<html lang="{{ lang }}" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ fullTitle }}</title>
+  <meta name="description" content="{{ pageDescription or g.meta_description }}">
+  <meta name="theme-color" content="#06301c">
+  <link rel="canonical" href="{{ settings.site_url }}{{ slug | langUrl(lang) }}">
+  <link rel="alternate" hreflang="en" href="{{ settings.site_url }}{{ slug | langUrl('en') }}">
+  <link rel="alternate" hreflang="bn" href="{{ settings.site_url }}{{ slug | langUrl('bn') }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ fullTitle }}">
+  <meta property="og:description" content="{{ pageDescription or g.meta_description }}">
+  <meta property="og:image" content="{{ settings.site_url }}{{ logo }}">
+  <meta property="og:locale" content="{{ 'en_US' if lang == 'en' else 'bn_BD' }}">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <script>document.documentElement.classList.replace('no-js','js')</script>
+</head>
+<body class="page-{{ slug or 'home' }}">
+  <a class="skip-link" href="#main">{{ t.skip }}</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header{% if not slug %} is-over-hero{% endif %}">
+    <div class="container header-inner">
+      <a class="brand" href="{{ '' | langUrl(lang) }}">
+        <img src="{{ logo }}" alt="" width="52" height="52">
+        <span class="brand-name"><strong>{{ g.org_short }}</strong><small>{{ g.org_country }}</small></span>
+        <span class="sr-only">{{ t.nav_home }}</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="{{ t.menu }}">
+        <ul>
+          {%- for item in nav %}
+          <li><a href="{{ item.href }}"{% if item.key == section %} aria-current="page"{% endif %}{% if item.ext %} target="_blank" rel="noopener"{% endif %}>{{ item.label }}{% if item.ext %}{{ icon("external", "icon icon-xs") }}<span class="sr-only"> ({{ t.opens_new_tab }})</span>{% endif %}</a></li>
+          {%- endfor %}
+        </ul>
+        <div class="nav-actions">
+          <a class="lang-switch" href="{{ slug | langUrl(other) }}" lang="{{ other }}" hreflang="{{ other }}" aria-label="{{ t.lang_switch_label }}">{{ icon("globe", "icon icon-sm") }}<span>{{ t.lang_switch }}</span></a>
+          <a class="btn btn-red btn-sm" href="{{ 'report' | langUrl(lang) }}"{% if section == 'report' %} aria-current="page"{% endif %}>{{ t.nav_report }}</a>
+        </div>
+      </nav>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-open="{{ t.menu }}" data-close="{{ t.close }}">
+        <span class="sr-only">{{ t.menu }}</span>
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="{{ logo }}" alt="{{ g.org_name }}" width="88" height="88" loading="lazy">
+        <p class="footer-org">{{ g.org_name }}</p>
+        <p class="footer-about">{{ g.footer_about }}</p>
+      </div>
+      <div>
+        <h2 class="footer-h">{{ t.footer_explore }}</h2>
+        <ul class="footer-links">
+          <li><a href="{{ '' | langUrl(lang) }}">{{ t.nav_home }}</a></li>
+          {%- for item in nav %}
+          <li><a href="{{ item.href }}"{% if item.ext %} target="_blank" rel="noopener"{% endif %}>{{ item.label }}</a></li>
+          {%- endfor %}
+          <li><a href="{{ 'report' | langUrl(lang) }}">{{ t.nav_report }}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-h">{{ t.footer_contact }}</h2>
+        <ul class="footer-contact">
+          {% if g.address %}<li>{{ icon("pin", "icon icon-sm") }}<span>{{ g.address }}</span></li>{% endif %}
+          {% if settings.phone %}<li>{{ icon("phone", "icon icon-sm") }}<a href="tel:{{ settings.phone | replace(' ', '') }}">{{ settings.phone }}</a></li>{% endif %}
+          {% if settings.email %}<li>{{ icon("mail", "icon icon-sm") }}<a href="mailto:{{ settings.email }}">{{ settings.email }}</a></li>{% endif %}
+          {% if not (g.address or settings.phone or settings.email) %}<li><a href="{{ 'contact' | langUrl(lang) }}">{{ t.nav_contact }}</a></li>{% endif %}
+          <li class="footer-emergency">{{ icon("alert", "icon icon-sm") }}<span>{{ t.emergency_label }}: <a href="tel:999">999</a></span></li>
+        </ul>
+        {%- set socials = [
+          { k: "facebook", url: settings.facebook, label: "Facebook" },
+          { k: "youtube", url: settings.youtube, label: "YouTube" },
+          { k: "x", url: settings.x_twitter, label: "X" },
+          { k: "linkedin", url: settings.linkedin, label: "LinkedIn" }
+        ] %}
+        <h2 class="footer-h footer-h-follow">{{ t.footer_follow }}</h2>
+        <ul class="socials">
+          {%- for s in socials %}{% if s.url %}
+          <li><a href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ s.label }}">{{ icon(s.k) }}</a></li>
+          {%- endif %}{% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© <span data-year>{{ "" | year }}</span> {{ g.org_name }}. {{ t.footer_rights }}</p>
+        {% if settings.developer_name %}<p>{{ t.footer_developed }} <a href="{{ settings.developer_url }}" target="_blank" rel="noopener">{{ settings.developer_name }}</a></p>{% endif %}
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>
