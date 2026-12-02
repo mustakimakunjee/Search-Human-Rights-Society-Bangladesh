@@ -4,10 +4,84 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Admin | Search Human Rights Society Bangladesh</title>
+  <title>Admin Panel | Search Human Rights Society Bangladesh</title>
   <link rel="icon" href="/assets/img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css">
 </head>
 <body>
-  <script src="/admin/sveltia-cms.js"></script>
+  <!-- Login -->
+  <section id="login-view" class="login" hidden>
+    <form class="login-card" id="login-form" novalidate>
+      <img src="/assets/img/logo-en.png" alt="" width="88" height="88">
+      <h1>Admin Panel</h1>
+      <p class="muted">Search Human Rights Society Bangladesh<br><span lang="bn">অ্যাডমিন প্যানেলে লগইন করুন</span></p>
+      <label for="email">Email <span lang="bn">· ইমেইল</span></label>
+      <input id="email" name="email" type="email" autocomplete="username" required>
+      <label for="password">Password <span lang="bn">· পাসওয়ার্ড</span></label>
+      <div class="pw">
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="button" class="pw-toggle" aria-label="Show password">Show</button>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Log in <span lang="bn">· লগইন</span></button>
+      <p class="msg" id="login-msg" role="alert"></p>
+      <a class="back" href="/">← Back to website</a>
+    </form>
+  </section>
+
+  <!-- Not configured -->
+  <section id="setup-view" class="login" hidden>
+    <div class="login-card">
+      <img src="/assets/img/logo-en.png" alt="" width="88" height="88">
+      <h1>Admin panel not set up yet</h1>
+      <p class="muted">The site owner needs to add <code>GITHUB_TOKEN</code>, <code>ADMIN_EMAIL</code> and <code>ADMIN_PASSWORD</code> in Vercel → Project → Settings → Environment Variables, then redeploy.</p>
+      <p class="muted" lang="bn">Vercel-এর Environment Variables-এ তিনটি তথ্য যোগ করে আবার Deploy করতে হবে।</p>
+      <a class="back" href="/">← Back to website</a>
+    </div>
+  </section>
+
+  <!-- App -->
+  <div id="app-view" class="app" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="side-brand" href="/" target="_blank" rel="noopener">
+        <img src="/assets/img/logo-en.png" alt="" width="40" height="40">
+        <span><strong>SHRS Bangladesh</strong><small>Admin Panel</small></span>
+      </a>
+      <nav id="side-nav" aria-label="Sections"></nav>
+      <div class="side-foot">
+        <button class="side-link" data-view="password" type="button">🔑 Change password <span lang="bn">· পাসওয়ার্ড</span></button>
+        <a class="side-link" href="/" target="_blank" rel="noopener">↗ View website <span lang="bn">· সাইট দেখুন</span></a>
+        <button class="side-link" id="logout" type="button">⎋ Log out <span lang="bn">· লগআউট</span></button>
+        <p class="who" id="who"></p>
+      </div>
+    </aside>
+    <button class="menu-btn" id="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false">☰ Menu</button>
+
+    <main class="main" id="main">
+      <header class="main-head">
+        <div>
+          <p class="crumb" id="crumb"></p>
+          <h1 id="title">Welcome</h1>
+          <p class="muted" id="subtitle"></p>
+        </div>
+        <div class="langs" id="langs" role="tablist" aria-label="Language" hidden>
+          <button role="tab" data-lang="en" aria-selected="true" type="button">English</button>
+          <button role="tab" data-lang="bn" aria-selected="false" type="button" lang="bn">বাংলা</button>
+        </div>
+      </header>
+      <div id="content"></div>
+    </main>
+
+    <div class="savebar" id="savebar" hidden>
+      <p id="save-msg" role="status" aria-live="polite"></p>
+      <button class="btn btn-ghost" id="discard" type="button">Discard <span lang="bn">· বাতিল</span></button>
+      <button class="btn btn-primary" id="save" type="button">Save &amp; publish <span lang="bn">· সেভ ও প্রকাশ</span></button>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script src="/admin/admin.js" type="module"></script>
 </body>
 </html>

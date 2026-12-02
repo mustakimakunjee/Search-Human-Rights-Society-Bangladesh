@@ -1,12 +1,7 @@
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
-  eleventyConfig.addPassthroughCopy({ "src/admin/config.yml": "admin/config.yml" });
-  eleventyConfig.addPassthroughCopy({ "src/admin/index.html": "admin/index.html" });
-  // Admin panel (Sveltia CMS) is self-hosted from node_modules.
-  eleventyConfig.addPassthroughCopy({
-    "node_modules/@sveltia/cms/dist/sveltia-cms.js": "admin/sveltia-cms.js",
-    "node_modules/@sveltia/cms/dist/chunks": "admin/chunks",
-  });
+  // Admin panel (plain HTML/JS; talks to the /api functions).
+  eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
   eleventyConfig.ignores.add("src/admin/**");
 
   eleventyConfig.addWatchTarget("src/assets/");
