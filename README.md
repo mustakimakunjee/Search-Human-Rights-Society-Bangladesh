@@ -11,18 +11,24 @@ Multi-page, bilingual (English + বাংলা) website with an admin panel.
 | --- | --- |
 | Pages | [Eleventy](https://www.11ty.dev/) builds static HTML from `src/` |
 | Content | JSON files in `src/_data/` (each holds `en` and `bn` text) |
-| Admin panel | [Sveltia CMS](https://github.com/sveltia/sveltia-cms) at `/admin/` (config: `src/admin/config.yml`) |
+| Admin panel | Own panel at `/admin/` (`src/admin/`) with email + password login, backed by Vercel Functions in `api/` |
 | Hosting | Vercel, auto-deploys every commit to `defaultbranch` |
 
 English pages live at `/about/`, `/our-work/`… and Bengali pages at `/bn/about/`, `/bn/our-work/`….
 
 ## Admin panel (অ্যাডমিন প্যানেল)
 
-1. Open `https://<site>/admin/` and choose **Sign In Using Access Token**.
-2. Paste a GitHub fine-grained token for this repository with **Contents: Read and write** permission.
-3. Edit any page in English and বাংলা, then **Save**. The change is committed to GitHub and the live site updates in about a minute.
+Open `https://<site>/admin/` and log in with the admin email and password. Choose a page, edit the English or বাংলা tab, and press **Save & publish**. Each save is committed to GitHub and Vercel republishes the site in about a minute. Images can be uploaded from the panel.
 
-From **Site settings** you can set the **News portal link** and **Legal Support Center link** (the menu items then open those websites), contact details, social links, the home page photo and the form endpoint.
+### One-time setup (Vercel → Project → Settings → Environment Variables)
+
+| Name | Value |
+| --- | --- |
+| `GITHUB_TOKEN` | Fine-grained GitHub token for this repository with **Contents: Read and write** |
+| `ADMIN_EMAIL` | The admin login email |
+| `ADMIN_PASSWORD` | The first admin password (or `ADMIN_PASSWORD_HASH` from `node scripts/hash-password.js "…"`) |
+
+Redeploy after adding them. Then log in and use **Change password**: the new password is stored encrypted in `.admin/auth.json` (only readable with the server's secrets) and replaces the environment password. Passwords and tokens are never stored in this repository in readable form.
 
 ## Forms
 
