@@ -57,7 +57,13 @@
     "email_label": "Email",
     "hours_label": "Office hours",
     "emergency_label": "Emergency",
-    "coming_soon": "Coming soon"
+    "coming_soon": "Coming soon",
+    "newsletter_title": "Get updates in your inbox",
+    "newsletter_text": "Get our statements, reports and urgent actions by email.",
+    "newsletter_placeholder": "Your email address",
+    "newsletter_button": "Subscribe",
+    "newsletter_success": "Thank you. You are now subscribed.",
+    "back_to_top": "Back to top"
   },
   "bn": {
     "nav_home": "হোম",
@@ -117,6 +123,12 @@
     "email_label": "ইমেইল",
     "hours_label": "অফিস সময়",
     "emergency_label": "জরুরি",
-    "coming_soon": "শীঘ্রই আসছে"
+    "coming_soon": "শীঘ্রই আসছে",
+    "newsletter_title": "ইমেইলে আপডেট পান",
+    "newsletter_text": "আমাদের বিবৃতি, প্রতিবেদন ও জরুরি আহ্বান ইমেইলে পান।",
+    "newsletter_placeholder": "আপনার ইমেইল ঠিকানা",
+    "newsletter_button": "সাবস্ক্রাইব",
+    "newsletter_success": "ধন্যবাদ, আপনি সাবস্ক্রাইব করেছেন।",
+    "back_to_top": "উপরে যান"
   }
 }

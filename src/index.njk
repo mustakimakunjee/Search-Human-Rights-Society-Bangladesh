@@ -6,34 +6,79 @@ section: home
 permalink: "{{ '' | langUrl(lang) }}"
 eleventyComputed:
   pageTitle: "{{ (pages.home | loc(lang)).seo_title }}"
+  pageDescription: "{{ (pages.home | loc(lang)).seo_description or (pages.global | loc(lang)).meta_description }}"
 ---
 {%- from "partials/icons.njk" import icon -%}
 {%- set c = pages.home | loc(lang) -%}
 {%- set t = strings | loc(lang) -%}
 {%- set w = pages.work | loc(lang) -%}
 {%- set g = pages.global | loc(lang) -%}
-<section class="hero{% if settings.hero_image %} has-image{% endif %}">
-  {% if settings.hero_image %}<img class="hero-img" src="{{ settings.hero_image }}" alt="" fetchpriority="high">{% endif %}
-  <div class="hero-bg" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="grid-lines"></span></div>
+<section class="hero{% if settings.hero_image or settings.hero_slides.length %} has-image{% endif %}">
+  <div class="hero-media" aria-hidden="true">
+    {%- set slides = [] -%}
+    {%- for sl in settings.hero_slides %}{% if sl.image %}{% set slides = (slides.push(sl.image), slides) %}{% endif %}{% endfor -%}
+    {%- if not slides.length and settings.hero_image %}{% set slides = [settings.hero_image] %}{% endif %}
+    {%- for src in slides %}
+    <img class="hero-slide{% if loop.first %} is-active{% endif %}" src="{{ src }}" alt=""{% if loop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+    {%- endfor %}
+  </div>
+  <div class="hero-bg" aria-hidden="true">
+    <span class="aurora aurora-a"></span><span class="aurora aurora-b"></span><span class="aurora aurora-c"></span>
+    <span class="grid-lines"></span><span class="grain"></span>
+  </div>
   <div class="container hero-inner">
     <div class="hero-copy">
       <p class="eyebrow eyebrow-light reveal">{{ c.hero_eyebrow }}</p>
-      <h1 class="hero-title reveal">{{ c.hero_title }}</h1>
+      <h1 class="hero-title" data-split>{{ c.hero_title }}</h1>
       <p class="hero-text reveal">{{ c.hero_text }}</p>
       <div class="hero-actions reveal">
-        <a class="btn btn-red btn-lg" href="{{ 'report' | langUrl(lang) }}">{{ c.hero_cta_primary }}{{ icon("arrow", "icon icon-sm") }}</a>
-        <a class="btn btn-outline-light btn-lg" href="{{ 'get-involved' | langUrl(lang) }}">{{ c.hero_cta_secondary }}</a>
+        <a class="btn btn-red btn-lg btn-glow" href="{{ 'report' | langUrl(lang) }}">{{ c.hero_cta_primary }}{{ icon("arrow", "icon icon-sm") }}</a>
+        <a class="btn btn-glass btn-lg" href="{{ 'get-involved' | langUrl(lang) }}">{{ c.hero_cta_secondary }}</a>
       </div>
     </div>
     <div class="hero-emblem reveal" aria-hidden="true">
+      <span class="emblem-glow"></span>
       <span class="emblem-ring"></span>
-      <img src="/assets/img/logo-{{ lang }}.png" alt="" width="320" height="320">
+      <span class="emblem-ring emblem-ring-2"></span>
+      <img src="/assets/img/logo-{{ lang }}.webp" alt="" width="320" height="320" fetchpriority="high">
     </div>
   </div>
   <div class="hero-foot container">
     <p>{{ icon("alert", "icon icon-sm") }} {{ g.emergency_text }}</p>
+    <a class="scroll-cue" href="#after-hero" aria-label="{{ c.mission_label }}"><span></span></a>
   </div>
 </section>
+
+{%- if c.ticker and c.ticker.length %}
+<div class="ticker" id="after-hero" aria-label="{{ c.mission_label }}">
+  <div class="ticker-track">
+    {%- for n in [0, 1] %}
+    <ul{% if n %} aria-hidden="true"{% endif %}>
+      {%- for r in c.ticker %}<li>{{ r }}</li>{% endfor %}
+    </ul>
+    {%- endfor %}
+  </div>
+</div>
+{%- endif %}
+
+{%- if c.stats and c.stats.length %}
+<section class="stats-band">
+  <div class="container">
+    <div class="stats-head reveal">
+      <p class="eyebrow">{{ c.stats_label }}</p>
+      <h2 class="display">{{ c.stats_title }}</h2>
+    </div>
+    <dl class="stats">
+      {%- for st in c.stats %}
+      <div class="stat reveal" style="--i: {{ loop.index0 }}">
+        <dt class="stat-num"><span data-count="{{ st.value }}">{{ st.value | digits(lang) }}</span><em>{{ st.suffix | digits(lang) }}</em></dt>
+        <dd>{{ st.label }}</dd>
+      </div>
+      {%- endfor %}
+    </dl>
+  </div>
+</section>
+{%- endif %}
 
 <section class="section mission">
   <div class="container mission-grid">
@@ -49,13 +94,46 @@ eleventyComputed:
   <div class="container pillars">
     {%- for p in c.pillars %}
     <article class="pillar reveal" style="--i: {{ loop.index0 }}">
-      <span class="pillar-num">0{{ loop.index }}</span>
+      <span class="pillar-num">{{ ("0" + loop.index) | digits(lang) }}</span>
       <h3>{{ p.title }}</h3>
       <p>{{ p.text }}</p>
     </article>
     {%- endfor %}
   </div>
 </section>
+
+{% set chairVariant = "home" %}{% include "partials/chairman.njk" %}
+
+{%- if c.campaigns and c.campaigns.length %}
+{%- set enCamp = pages.home.en.campaigns or [] -%}
+{%- set campIcons = ["scale", "shield", "search", "heart", "megaphone", "book"] -%}
+<section class="section campaigns">
+  <div class="container">
+    <div class="section-head">
+      <div class="reveal">
+        <p class="eyebrow">{{ c.campaigns_label }}</p>
+        <h2 class="display">{{ c.campaigns_title }}</h2>
+      </div>
+      <p class="section-intro reveal">{{ c.campaigns_text }}</p>
+    </div>
+    <div class="bento">
+      {%- for cp in c.campaigns %}
+      {%- set img = cp.image or (enCamp[loop.index0].image if enCamp[loop.index0] else "") %}
+      <a class="story reveal{% if img %} has-img{% endif %}" style="--i: {{ loop.index0 }}" href="{{ cp.link or ('our-work' | langUrl(lang)) }}">
+        {% if img %}<img src="{{ img }}" alt="" loading="lazy">{% else %}<span class="story-art" aria-hidden="true">{{ icon(campIcons[loop.index0 % 6], "icon story-art-icon") }}</span>{% endif %}
+        <span class="story-shade" aria-hidden="true"></span>
+        <span class="story-body">
+          {% if cp.tag %}<span class="story-tag">{{ cp.tag }}</span>{% endif %}
+          <span class="story-title">{{ cp.title }}</span>
+          <span class="story-text">{{ cp.text }}</span>
+          <span class="story-more">{{ t.learn_more }}{{ icon("arrow", "icon icon-sm") }}</span>
+        </span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
 
 <section class="section section-cream">
   <div class="container">
@@ -79,7 +157,8 @@ eleventyComputed:
   </div>
 </section>
 
-<section class="quote-band">
+<section class="quote-band" data-parallax>
+  <span class="quote-orb" aria-hidden="true"></span>
   <div class="container">
     <figure class="reveal">
       <blockquote><p>{{ c.quote_text }}</p></blockquote>
@@ -87,6 +166,29 @@ eleventyComputed:
     </figure>
   </div>
 </section>
+
+{%- if c.rights and c.rights.length %}
+<section class="section rights">
+  <div class="container">
+    <div class="section-head">
+      <div class="reveal">
+        <p class="eyebrow">{{ c.rights_label }}</p>
+        <h2 class="display">{{ c.rights_title }}</h2>
+      </div>
+      <p class="section-intro reveal">{{ c.rights_text }}</p>
+    </div>
+    <div class="rights-grid">
+      {%- for r in c.rights %}
+      <article class="right-card reveal" style="--i: {{ loop.index0 % 3 }}">
+        <span class="right-ref">{{ r.ref }}</span>
+        <h3>{{ r.title }}</h3>
+        <p>{{ r.text }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
 
 <section class="section">
   <div class="container">
@@ -96,10 +198,10 @@ eleventyComputed:
         <h2 class="display">{{ c.steps_title }}</h2>
       </div>
     </div>
-    <ol class="steps">
+    <ol class="steps" data-steps>
       {%- for s in c.steps %}
       <li class="step reveal" style="--i: {{ loop.index0 }}">
-        <span class="step-num">{{ loop.index }}</span>
+        <span class="step-num">{{ loop.index | digits(lang) }}</span>
         <h3>{{ s.title }}</h3>
         <p>{{ s.text }}</p>
       </li>
@@ -133,12 +235,85 @@ eleventyComputed:
   </div>
 </section>
 
-<section class="cta-band">
-  <div class="container cta-inner reveal">
-    <div>
-      <h2 class="display">{{ c.cta_title }}</h2>
-      <p>{{ c.cta_text }}</p>
+{%- set enGal = pages.home.en.gallery or [] -%}
+{%- set gal = c.gallery if (c.gallery and c.gallery.length) else enGal -%}
+{%- if gal.length %}
+<section class="section gallery-sec">
+  <div class="container">
+    <div class="reveal">
+      <p class="eyebrow">{{ c.gallery_label }}</p>
+      <h2 class="display">{{ c.gallery_title }}</h2>
     </div>
-    <a class="btn btn-red btn-lg" href="{{ 'get-involved' | langUrl(lang) }}">{{ c.cta_button }}{{ icon("arrow", "icon icon-sm") }}</a>
+    <div class="gallery">
+      {%- for gi in gal %}{% if gi.image %}
+      <figure class="gallery-item reveal" style="--i: {{ loop.index0 % 4 }}">
+        <img src="{{ gi.image }}" alt="{{ gi.caption }}" loading="lazy">
+        {% if gi.caption %}<figcaption>{{ gi.caption }}</figcaption>{% endif %}
+      </figure>
+      {%- endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{%- if c.faq and c.faq.length %}
+<section class="section faq-sec">
+  <div class="container faq-grid">
+    <div class="faq-head reveal">
+      <p class="eyebrow">{{ c.faq_label }}</p>
+      <h2 class="display">{{ c.faq_title }}</h2>
+      <a class="btn btn-outline" href="{{ 'contact' | langUrl(lang) }}">{{ t.nav_contact }}{{ icon("arrow", "icon icon-sm") }}</a>
+    </div>
+    <div class="faq">
+      {%- for q in c.faq %}
+      <details class="faq-item reveal" style="--i: {{ loop.index0 % 3 }}"{% if loop.first %} open{% endif %}>
+        <summary><span>{{ q.q }}</span><i aria-hidden="true"></i></summary>
+        <div class="faq-a"><p>{{ q.a }}</p></div>
+      </details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{%- set enPart = pages.home.en.partners or [] -%}
+{%- set parts = c.partners if (c.partners and c.partners.length) else enPart -%}
+{%- if parts.length %}
+<section class="partners-sec">
+  <div class="container">
+    <p class="eyebrow reveal">{{ c.partners_label }} · {{ c.partners_title }}</p>
+    <ul class="partners reveal">
+      {%- for pt in parts %}
+      <li>{% if pt.url %}<a href="{{ pt.url }}" target="_blank" rel="noopener">{% endif %}{% if pt.logo %}<img src="{{ pt.logo }}" alt="{{ pt.name }}" loading="lazy">{% else %}<span>{{ pt.name }}</span>{% endif %}{% if pt.url %}</a>{% endif %}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+<section class="actions-band">
+  <div class="actions-bg" aria-hidden="true"><span class="aurora aurora-a"></span><span class="aurora aurora-b"></span></div>
+  <div class="container">
+    <div class="actions-head reveal">
+      <div>
+        <h2 class="display">{{ c.cta_title }}</h2>
+        <p>{{ c.cta_text }}</p>
+      </div>
+      <a class="btn btn-red btn-lg btn-glow" href="{{ 'get-involved' | langUrl(lang) }}">{{ c.cta_button }}{{ icon("arrow", "icon icon-sm") }}</a>
+    </div>
+    {%- if c.actions and c.actions.length %}
+    {%- set actIcons = ["alert", "users", "heart"] -%}
+    <div class="action-tiles">
+      {%- for a in c.actions %}
+      <a class="action-tile reveal" style="--i: {{ loop.index0 }}" href="{{ a.link or ('get-involved' | langUrl(lang)) }}">
+        <span class="action-num">{{ ("0" + loop.index) | digits(lang) }}</span>
+        <span class="action-icon">{{ icon(actIcons[loop.index0 % 3]) }}</span>
+        <span class="action-title">{{ a.title }}</span>
+        <span class="action-text">{{ a.text }}</span>
+        <span class="action-go">{{ icon("arrow", "icon") }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+    {%- endif %}
   </div>
 </section>

@@ -1,0 +1,34 @@
+{#- Chairman feature. Set `chairVariant` to "home" or "about" before including. -#}
+{%- set ch = pages.about | loc(lang) -%}
+{%- set chPhoto = ch.chairman_photo or pages.about.en.chairman_photo -%}
+{%- if ch.chairman_name %}
+<section class="section chairman chairman-{{ chairVariant }}" id="chairman">
+  <div class="container chairman-grid">
+    <figure class="chairman-photo reveal">
+      {%- if chPhoto %}
+      <img src="{{ chPhoto }}" alt="{{ ch.chairman_name }}, {{ ch.chairman_role }}" width="800" height="1000" loading="lazy" decoding="async">
+      {%- else %}
+      <span class="member-ph">{{ icon("users") }}</span>
+      {%- endif %}
+      <span class="chairman-badge" aria-hidden="true"><img src="/assets/img/logo-{{ lang }}-112.webp" alt="" width="56" height="56"></span>
+    </figure>
+    <div class="chairman-copy">
+      <p class="eyebrow reveal">{{ ch.chairman_label }}</p>
+      <h2 class="display reveal">{{ ch.chairman_title }}</h2>
+      {%- if ch.chairman_message %}
+      <blockquote class="chairman-quote reveal">{{ ch.chairman_message | paras | safe }}</blockquote>
+      {%- elif ch.chairman_note %}
+      <p class="chairman-quote chairman-quote-short reveal">{{ ch.chairman_note }}</p>
+      {%- endif %}
+      <div class="chairman-sign reveal">
+        <p class="chairman-name">{{ ch.chairman_name }}</p>
+        <p class="chairman-role">{{ ch.chairman_role }}</p>
+        {%- if ch.chairman_education %}<p class="chairman-meta">{{ icon("book", "icon icon-sm") }} {{ ch.chairman_education }}</p>{% endif %}
+      </div>
+      {%- if chairVariant == "home" %}
+      <a class="link-arrow reveal" href="{{ 'about' | langUrl(lang) }}#chairman">{{ ch.chairman_button }}{{ icon("arrow", "icon icon-sm") }}</a>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+{%- endif %}

@@ -4,6 +4,12 @@
 
 const item = [["title", "Title", "string"], ["text", "Text", "text"]];
 
+// Search engine (Google) fields shown at the top of every page.
+const seo = [
+  ["seo_title", "Google: page title", "string", { hint: "Shown as the blue link in Google and on the browser tab. About 50–60 characters. Empty = the page title is used." }],
+  ["seo_description", "Google: page description", "text", { hint: "Shown under the link in Google and when the page is shared on Facebook or WhatsApp. About 140–160 characters. Empty = the intro is used." }],
+];
+
 export const SECTIONS = [
   {
     group: "Pages · পেজ",
@@ -11,22 +17,34 @@ export const SECTIONS = [
       {
         key: "home", label: "Home", bn: "হোম", i18n: true, view: "/",
         fields: [
-          ["seo_title", "Browser tab title", "string"],
+          ...seo,
           ["hero_eyebrow", "Hero: small heading", "string"],
           ["hero_title", "Hero: main heading", "text"],
           ["hero_text", "Hero: text", "text"],
           ["hero_cta_primary", "Hero: red button", "string"],
           ["hero_cta_secondary", "Hero: second button", "string"],
+          ["ticker", "Moving rights strip", "strings", { hint: "Short phrases that scroll across the red strip under the hero." }],
+          ["stats_label", "Numbers: small heading", "string"],
+          ["stats_title", "Numbers: heading", "string"],
+          ["stats", "Numbers (count-up)", "list", { hint: "Use real figures when you have them (e.g. cases handled, people helped). Write the number with English digits; Bengali pages convert it.", fields: [["label", "Label", "string"], ["value", "Number", "string"], ["suffix", "After the number (e.g. + or %)", "string"]] }],
           ["mission_label", "Mission: small heading", "string"],
           ["mission_title", "Mission: heading", "string"],
           ["mission_text", "Mission: text", "text"],
           ["pillars", "Mission pillars", "list", { fields: item }],
+          ["campaigns_label", "Priority issues: small heading", "string"],
+          ["campaigns_title", "Priority issues: heading", "string"],
+          ["campaigns_text", "Priority issues: text", "text"],
+          ["campaigns", "Priority issue cards", "list", { hint: "The first card is shown large. A photo makes it look best; images added in English are reused on the Bengali page.", fields: [["title", "Title", "string"], ["tag", "Small label", "string"], ["text", "Text", "text"], ["image", "Photo", "image"], ["link", "Link (e.g. /our-work/)", "string"]] }],
           ["focus_label", "Our work: small heading", "string"],
           ["focus_title", "Our work: heading", "string"],
           ["focus_text", "Our work: text", "text"],
           ["focus_button", "Our work: button", "string"],
           ["quote_text", "Quote", "text"],
           ["quote_source", "Quote source", "string"],
+          ["rights_label", "Know your rights: small heading", "string"],
+          ["rights_title", "Know your rights: heading", "string"],
+          ["rights_text", "Know your rights: text", "text"],
+          ["rights", "Know your rights: cards", "list", { fields: [["title", "Title", "string"], ["ref", "Reference (e.g. Article 27)", "string"], ["text", "Text", "text"]] }],
           ["steps_label", "How we help: small heading", "string"],
           ["steps_title", "How we help: heading", "string"],
           ["steps", "How we help: steps", "list", { fields: item }],
@@ -38,14 +56,25 @@ export const SECTIONS = [
           ["legal_title", "Legal box: heading", "string"],
           ["legal_text", "Legal box: text", "text"],
           ["legal_button", "Legal box: button", "string"],
+          ["gallery_label", "Gallery: small heading", "string"],
+          ["gallery_title", "Gallery: heading", "string"],
+          ["gallery", "Gallery photos", "list", { hint: "The gallery is hidden while empty. Photos added in English also show on the Bengali page.", fields: [["caption", "Caption", "string"], ["image", "Photo", "image"]] }],
+          ["faq_label", "FAQ: small heading", "string"],
+          ["faq_title", "FAQ: heading", "string"],
+          ["faq", "FAQ: questions", "list", { fields: [["q", "Question", "string"], ["a", "Answer", "text"]] }],
+          ["partners_label", "Partners: small heading", "string"],
+          ["partners_title", "Partners: heading", "string"],
+          ["partners", "Partners", "list", { hint: "Hidden while empty. Partners added in English also show on the Bengali page.", fields: [["name", "Name", "string"], ["logo", "Logo", "image"], ["url", "Website", "url"]] }],
           ["cta_title", "Bottom banner: heading", "string"],
           ["cta_text", "Bottom banner: text", "text"],
           ["cta_button", "Bottom banner: button", "string"],
+          ["actions_title", "Action tiles: heading (screen readers)", "string"],
+          ["actions", "Action tiles", "list", { fields: [["title", "Title", "string"], ["text", "Text", "text"], ["link", "Link (e.g. /report/)", "string"]] }],
         ],
       },
       {
         key: "about", label: "About Us", bn: "আমাদের সম্পর্কে", i18n: true, view: "/about/",
-        fields: [
+        fields: [...seo, 
           ["title", "Page title", "string"],
           ["intro", "Intro", "text"],
           ["story_title", "Story: heading", "string"],
@@ -59,6 +88,15 @@ export const SECTIONS = [
           ["history_title", "History: heading", "string"],
           ["history_text", "History: text", "text", { hint: "Founding year and story. Hidden on the site while empty." }],
           ["registration_text", "Registration details", "string"],
+          ["chairman_label", "Chairman: small heading", "string"],
+          ["chairman_title", "Chairman: heading", "string"],
+          ["chairman_name", "Chairman: name", "string"],
+          ["chairman_role", "Chairman: position", "string"],
+          ["chairman_photo", "Chairman: photo", "image", { hint: "A portrait photo (upright). The English photo is also used on the Bengali page." }],
+          ["chairman_message", "Chairman: message", "text", { hint: "Write the Chairman's message here. Leave an empty line between paragraphs. While empty, the short line below is shown instead." }],
+          ["chairman_note", "Chairman: short line", "string"],
+          ["chairman_education", "Chairman: education", "string"],
+          ["chairman_button", "Chairman: link on home page", "string"],
           ["team_title", "Team: heading", "string"],
           ["team_text", "Team: intro", "text"],
           ["team", "Team members", "list", { hint: "The team section is hidden while this list is empty.", fields: [["name", "Name", "string"], ["role", "Role", "string"], ["photo", "Photo", "image"]] }],
@@ -66,7 +104,7 @@ export const SECTIONS = [
       },
       {
         key: "work", label: "Our Work", bn: "আমাদের কাজ", i18n: true, view: "/our-work/",
-        fields: [
+        fields: [...seo, 
           ["title", "Page title", "string"],
           ["intro", "Intro", "text"],
           ["programs", "Programs", "list", {
@@ -82,7 +120,7 @@ export const SECTIONS = [
       },
       {
         key: "report", label: "Report a Violation", bn: "অভিযোগ জানান", i18n: true, view: "/report/",
-        fields: [
+        fields: [...seo, 
           ["title", "Page title", "string"], ["intro", "Intro", "text"],
           ["promise_title", "Promises: heading", "string"],
           ["promises", "Promises", "list", { fields: item }],
@@ -91,7 +129,7 @@ export const SECTIONS = [
       },
       {
         key: "involved", label: "Get Involved", bn: "যুক্ত হোন", i18n: true, view: "/get-involved/",
-        fields: [
+        fields: [...seo, 
           ["title", "Page title", "string"], ["intro", "Intro", "text"],
           ["volunteer_title", "Volunteer: heading", "string"], ["volunteer_text", "Volunteer: text", "text"], ["volunteer_button", "Volunteer: button", "string"],
           ["donate_title", "Donate: heading", "string"], ["donate_text", "Donate: text", "text"],
@@ -102,15 +140,15 @@ export const SECTIONS = [
       },
       {
         key: "contact", label: "Contact", bn: "যোগাযোগ", i18n: true, view: "/contact/",
-        fields: [["title", "Page title", "string"], ["intro", "Intro", "text"], ["form_title", "Form heading", "string"]],
+        fields: [...seo, ["title", "Page title", "string"], ["intro", "Intro", "text"], ["form_title", "Form heading", "string"]],
       },
       {
         key: "news", label: "News (coming soon page)", bn: "খবর", i18n: true, view: "/news/",
-        fields: [["title", "Page title", "string"], ["intro", "Intro", "text"], ["follow_text", "Extra text", "text"]],
+        fields: [...seo, ["title", "Page title", "string"], ["intro", "Intro", "text"], ["follow_text", "Extra text", "text"]],
       },
       {
         key: "legal", label: "Legal Support Center (coming soon page)", bn: "আইনি সহায়তা কেন্দ্র", i18n: true, view: "/legal-support/",
-        fields: [["title", "Page title", "string"], ["intro", "Intro", "text"], ["follow_text", "Extra text", "text"]],
+        fields: [...seo, ["title", "Page title", "string"], ["intro", "Intro", "text"], ["follow_text", "Extra text", "text"]],
       },
     ],
   },
@@ -130,9 +168,13 @@ export const SECTIONS = [
           ["x_twitter", "X (Twitter)", "url"],
           ["linkedin", "LinkedIn", "url"],
           ["hero_image", "Home page background photo", "image", { hint: "Optional. A wide, high-quality photo." }],
+          ["hero_slides", "Home page slideshow photos", "list", { hint: "Optional. Add 2 or more wide photos and the home page background becomes a slow, fading slideshow.", fields: [["caption", "Description (for you)", "string"], ["image", "Photo", "image"]] }],
           ["map_embed_url", "Google Maps embed link", "url", { hint: "Google Maps → Share → Embed a map → copy only the src=\"…\" link." }],
           ["form_endpoint", "Form endpoint", "url", { hint: "Where the Report and Contact forms send messages, e.g. a Formspree form URL. Empty = forms send nothing." }],
-          ["site_url", "Website address", "url"],
+          ["site_url", "Website address", "url", { hint: "The main address of the site (e.g. https://www.yourdomain.org). Used by Google, the sitemap and share previews." }],
+          ["og_image", "Share preview image", "image", { hint: "Optional. Picture shown when a page is shared on Facebook, WhatsApp or X (best 1200×630). Empty = the built-in logo card." }],
+          ["google_site_verification", "Google Search Console code", "string", { hint: "Optional. From Search Console → Add property → HTML tag: copy only the content=\"…\" value." }],
+          ["bing_site_verification", "Bing Webmaster code", "string", { hint: "Optional. The content value of Bing's msvalidate.01 tag." }],
           ["developer_name", "Developer credit name", "string"],
           ["developer_url", "Developer credit link", "url"],
         ],
@@ -141,7 +183,8 @@ export const SECTIONS = [
         key: "global", label: "Organization name, address & footer", bn: "সংগঠনের নাম, ঠিকানা ও ফুটার", i18n: true, view: "/",
         fields: [
           ["org_name", "Full name", "string"], ["org_short", "Short name (header)", "string"], ["org_country", "Country line (header)", "string"],
-          ["tagline", "Tagline", "string"], ["meta_description", "Search engine description", "text"], ["footer_about", "Footer description", "text"],
+          ["tagline", "Tagline", "string"], ["meta_description", "Search engine description", "text"],
+          ["keywords", "Search keywords", "text", { hint: "Optional. Words people may search for, separated by commas." }], ["footer_about", "Footer description", "text"],
           ["address", "Office address", "text"], ["office_hours", "Office hours", "string"], ["emergency_text", "Emergency notice", "text"],
         ],
       },
@@ -168,6 +211,9 @@ export const SECTIONS = [
           ["contact_pending", "Contact: details pending", "string"], ["address_label", "Label: address", "string"],
           ["phone_label", "Label: phone", "string"], ["email_label", "Label: email", "string"], ["hours_label", "Label: hours", "string"],
           ["emergency_label", "Label: emergency", "string"], ["coming_soon", "Label: coming soon", "string"],
+          ["newsletter_title", "Newsletter: heading", "string"], ["newsletter_text", "Newsletter: text", "string"],
+          ["newsletter_placeholder", "Newsletter: email placeholder", "string"], ["newsletter_button", "Newsletter: button", "string"],
+          ["newsletter_success", "Newsletter: thank-you message", "string"], ["back_to_top", "Back to top button", "string"],
         ],
       },
     ],

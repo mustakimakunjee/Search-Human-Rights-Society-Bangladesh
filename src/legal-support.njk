@@ -5,8 +5,8 @@ slug: "legal-support"
 section: legal
 permalink: "{{ slug | langUrl(lang) }}"
 eleventyComputed:
-  pageTitle: "{{ (pages.legal | loc(lang)).title }}"
-  pageDescription: "{{ (pages.legal | loc(lang)).intro }}"
+  pageTitle: "{{ (pages.legal | loc(lang)).seo_title or (pages.legal | loc(lang)).title }}"
+  pageDescription: "{{ (pages.legal | loc(lang)).seo_description or (pages.legal | loc(lang)).intro }}"
 ---
 {%- from "partials/icons.njk" import icon -%}
 {%- set c = pages.legal | loc(lang) -%}

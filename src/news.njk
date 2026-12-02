@@ -5,8 +5,8 @@ slug: "news"
 section: news
 permalink: "{{ slug | langUrl(lang) }}"
 eleventyComputed:
-  pageTitle: "{{ (pages.news | loc(lang)).title }}"
-  pageDescription: "{{ (pages.news | loc(lang)).intro }}"
+  pageTitle: "{{ (pages.news | loc(lang)).seo_title or (pages.news | loc(lang)).title }}"
+  pageDescription: "{{ (pages.news | loc(lang)).seo_description or (pages.news | loc(lang)).intro }}"
 ---
 {%- from "partials/icons.njk" import icon -%}
 {%- set c = pages.news | loc(lang) -%}

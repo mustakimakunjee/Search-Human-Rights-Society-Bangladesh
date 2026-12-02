@@ -1,8 +1,12 @@
 <section class="page-hero">
-  <div class="page-hero-bg" aria-hidden="true"></div>
+  <div class="page-hero-bg" aria-hidden="true">
+    <span class="aurora aurora-a"></span><span class="aurora aurora-b"></span><span class="grain"></span>
+    <img class="page-hero-mark" src="/assets/img/logo-{{ lang }}.webp" alt="" width="320" height="320">
+  </div>
   <div class="container page-hero-inner">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '' | langUrl(lang) }}">{{ t.nav_home }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ c.title }}</span></nav>
-    <h1 class="reveal">{{ c.title }}</h1>
+    <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="{{ '' | langUrl(lang) }}">{{ t.nav_home }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ c.title }}</span></nav>
+    <h1 data-split>{{ c.title }}</h1>
     {% if c.intro %}<p class="lead reveal">{{ c.intro }}</p>{% endif %}
   </div>
+  <svg class="page-hero-curve" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30C240 0 480 0 720 22s480 38 720 8v30z" fill="currentColor"/></svg>
 </section>

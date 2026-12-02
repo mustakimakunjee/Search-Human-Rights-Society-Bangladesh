@@ -5,8 +5,8 @@ slug: "about"
 section: about
 permalink: "{{ slug | langUrl(lang) }}"
 eleventyComputed:
-  pageTitle: "{{ (pages.about | loc(lang)).title }}"
-  pageDescription: "{{ (pages.about | loc(lang)).intro }}"
+  pageTitle: "{{ (pages.about | loc(lang)).seo_title or (pages.about | loc(lang)).title }}"
+  pageDescription: "{{ (pages.about | loc(lang)).seo_description or (pages.about | loc(lang)).intro }}"
 ---
 {%- from "partials/icons.njk" import icon -%}
 {%- set c = pages.about | loc(lang) -%}
@@ -52,6 +52,8 @@ eleventyComputed:
   </div>
 </section>
 {% endif %}
+
+{% set chairVariant = "about" %}{% include "partials/chairman.njk" %}
 
 {% if c.team and c.team.length %}
 <section class="section">

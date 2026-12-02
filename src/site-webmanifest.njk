@@ -1,0 +1,17 @@
+---
+permalink: /site.webmanifest
+eleventyExcludeFromCollections: true
+---
+{{ {
+  "name": pages.global.en.org_name,
+  "short_name": "SHRS Bangladesh",
+  "description": pages.global.en.meta_description,
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#031d10",
+  "theme_color": "#06301c",
+  "icons": [
+    { "src": "/assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/assets/img/logo-en.png", "sizes": "320x320", "type": "image/png", "purpose": "any" }
+  ]
+} | dump(2) | safe }}

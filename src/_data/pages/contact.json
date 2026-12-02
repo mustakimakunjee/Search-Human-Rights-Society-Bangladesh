@@ -2,11 +2,15 @@
   "en": {
     "title": "Contact",
     "intro": "Reach out to our team for support, partnerships, media enquiries or general questions.",
-    "form_title": "Send us a message"
+    "form_title": "Send us a message",
+    "seo_title": "Contact us",
+    "seo_description": ""
   },
   "bn": {
     "title": "যোগাযোগ",
     "intro": "সহায়তা, অংশীদারিত্ব, গণমাধ্যম বা যেকোনো প্রশ্নের জন্য আমাদের দলের সাথে যোগাযোগ করুন।",
-    "form_title": "আমাদের বার্তা পাঠান"
+    "form_title": "আমাদের বার্তা পাঠান",
+    "seo_title": "যোগাযোগ করুন",
+    "seo_description": ""
   }
 }

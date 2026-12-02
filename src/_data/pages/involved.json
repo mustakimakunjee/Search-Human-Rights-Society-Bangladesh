@@ -11,7 +11,9 @@
     "donate_pending": "Donation details will be published here soon. Please contact us to support our work.",
     "partner_title": "Partner with us",
     "partner_text": "We welcome partnerships with organizations, institutions and businesses that share our commitment to human rights.",
-    "partner_button": "Start a conversation"
+    "partner_button": "Start a conversation",
+    "seo_title": "Volunteer, donate or partner with us",
+    "seo_description": ""
   },
   "bn": {
     "title": "যুক্ত হোন",
@@ -25,6 +27,8 @@
     "donate_pending": "অনুদানের তথ্য শীঘ্রই এখানে প্রকাশ করা হবে। আমাদের কাজে সহায়তা করতে যোগাযোগ করুন।",
     "partner_title": "অংশীদার হোন",
     "partner_text": "মানবাধিকারের প্রতি একই অঙ্গীকারে বিশ্বাসী সংগঠন, প্রতিষ্ঠান ও ব্যবসার সাথে অংশীদারিত্বকে আমরা স্বাগত জানাই।",
-    "partner_button": "আলোচনা শুরু করুন"
+    "partner_button": "আলোচনা শুরু করুন",
+    "seo_title": "স্বেচ্ছাসেবী হোন, অনুদান দিন বা সহযোগী হোন",
+    "seo_description": ""
   }
 }
