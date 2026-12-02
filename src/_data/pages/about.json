@@ -10,17 +10,40 @@
     "vision_text": "A Bangladesh where every person lives in safety and dignity, with equal access to justice.",
     "values_title": "Our values",
     "values": [
-      { "title": "Independence", "text": "We are non-political and impartial. Our only side is the side of human rights." },
-      { "title": "Confidentiality", "text": "We protect the identity and safety of everyone who trusts us with their story." },
-      { "title": "Integrity", "text": "We verify facts carefully and report them honestly." },
-      { "title": "Dignity first", "text": "Survivors are at the centre of everything we do." }
+      {
+        "title": "Independence",
+        "text": "We are non-political and impartial. Our only side is the side of human rights."
+      },
+      {
+        "title": "Confidentiality",
+        "text": "We protect the identity and safety of everyone who trusts us with their story."
+      },
+      {
+        "title": "Integrity",
+        "text": "We verify facts carefully and report them honestly."
+      },
+      {
+        "title": "Dignity first",
+        "text": "Survivors are at the centre of everything we do."
+      }
     ],
     "history_title": "Our history",
     "history_text": "",
     "registration_text": "",
     "team_title": "Leadership",
     "team_text": "",
-    "team": []
+    "team": [],
+    "seo_title": "About us: independent human rights organization",
+    "seo_description": "",
+    "chairman_label": "Leadership",
+    "chairman_title": "Message from the Chairman",
+    "chairman_name": "Khan Rezaul Islam",
+    "chairman_role": "Central Chairman & Founder, Search Human Rights Society Bangladesh",
+    "chairman_photo": "/assets/img/people/chairman.webp",
+    "chairman_message": "",
+    "chairman_note": "“We Established Human Rights Declared by the UN.”",
+    "chairman_education": "City Law College, Khulna",
+    "chairman_button": "Read more about us"
   },
   "bn": {
     "title": "আমাদের সম্পর্কে",
@@ -33,16 +56,39 @@
     "vision_text": "এমন একটি বাংলাদেশ, যেখানে প্রত্যেক মানুষ নিরাপদে ও মর্যাদার সাথে বাঁচে এবং সমানভাবে ন্যায়বিচার পায়।",
     "values_title": "আমাদের মূল্যবোধ",
     "values": [
-      { "title": "স্বাধীনতা", "text": "আমরা অরাজনৈতিক ও নিরপেক্ষ। আমাদের একমাত্র পক্ষ মানবাধিকার।" },
-      { "title": "গোপনীয়তা", "text": "যারা আমাদের উপর ভরসা করে তথ্য দেন, তাদের পরিচয় ও নিরাপত্তা আমরা রক্ষা করি।" },
-      { "title": "সততা", "text": "আমরা যত্নের সাথে তথ্য যাচাই করি এবং সৎভাবে তুলে ধরি।" },
-      { "title": "মর্যাদা সবার আগে", "text": "আমাদের সব কাজের কেন্দ্রে থাকেন ভুক্তভোগীরা।" }
+      {
+        "title": "স্বাধীনতা",
+        "text": "আমরা অরাজনৈতিক ও নিরপেক্ষ। আমাদের একমাত্র পক্ষ মানবাধিকার।"
+      },
+      {
+        "title": "গোপনীয়তা",
+        "text": "যারা আমাদের উপর ভরসা করে তথ্য দেন, তাদের পরিচয় ও নিরাপত্তা আমরা রক্ষা করি।"
+      },
+      {
+        "title": "সততা",
+        "text": "আমরা যত্নের সাথে তথ্য যাচাই করি এবং সৎভাবে তুলে ধরি।"
+      },
+      {
+        "title": "মর্যাদা সবার আগে",
+        "text": "আমাদের সব কাজের কেন্দ্রে থাকেন ভুক্তভোগীরা।"
+      }
     ],
     "history_title": "আমাদের ইতিহাস",
     "history_text": "",
     "registration_text": "",
     "team_title": "নেতৃত্ব",
     "team_text": "",
-    "team": []
+    "team": [],
+    "seo_title": "আমাদের সম্পর্কে: স্বাধীন মানবাধিকার সংগঠন",
+    "seo_description": "",
+    "chairman_label": "নেতৃত্ব",
+    "chairman_title": "চেয়ারম্যানের বাণী",
+    "chairman_name": "খান রেজাউল ইসলাম",
+    "chairman_role": "কেন্দ্রীয় চেয়ারম্যান ও প্রতিষ্ঠাতা, সার্চ হিউম্যান রাইটস সোসাইটি বাংলাদেশ",
+    "chairman_photo": "",
+    "chairman_message": "",
+    "chairman_note": "“জাতিসংঘ ঘোষিত মানবাধিকার প্রতিষ্ঠায় আমরা।”",
+    "chairman_education": "সিটি ল কলেজ, খুলনা",
+    "chairman_button": "আমাদের সম্পর্কে আরও জানুন"
   }
 }

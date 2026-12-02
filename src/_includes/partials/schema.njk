@@ -1,0 +1,58 @@
+{#- Structured data for Google: the organization, the website, and breadcrumbs. -#}
+{%- set gEn = pages.global.en -%}
+{%- set gBn = pages.global.bn -%}
+{%- set same = [] -%}
+{%- for u in [settings.facebook, settings.youtube, settings.x_twitter, settings.linkedin] %}{% if u %}{% set same = (same.push(u), same) %}{% endif %}{% endfor -%}
+{%- set org = {
+  "@type": ["NGO", "Organization"],
+  "@id": site + "/#organization",
+  "name": gEn.org_name,
+  "alternateName": [gBn.org_name, "SHRS Bangladesh"],
+  "url": site + "/",
+  "logo": { "@type": "ImageObject", "url": site + "/assets/img/logo-en.png", "width": 320, "height": 320 },
+  "image": site + "/assets/img/og-en.jpg",
+  "description": gEn.meta_description,
+  "slogan": gEn.tagline,
+  "areaServed": { "@type": "Country", "name": "Bangladesh" },
+  "knowsAbout": ["Human rights", "Legal aid", "Access to justice", "Women's and children's rights", "Human rights documentation", "Human rights education"],
+  "knowsLanguage": ["en", "bn"],
+  "sameAs": same
+} -%}
+{%- if settings.email %}{% set org = (org | setKey("email", settings.email)) %}{% endif -%}
+{%- if settings.phone %}{% set org = (org | setKey("telephone", settings.phone)) %}{% endif -%}
+{%- if gEn.address %}{% set org = (org | setKey("address", { "@type": "PostalAddress", "streetAddress": gEn.address, "addressCountry": "BD" })) %}{% endif -%}
+{%- set graph = [org, {
+  "@type": "WebSite",
+  "@id": site + "/#website",
+  "url": site + "/",
+  "name": gEn.org_name,
+  "alternateName": gBn.org_name,
+  "inLanguage": ["en", "bn"],
+  "publisher": { "@id": site + "/#organization" }
+}, {
+  "@type": "WebPage",
+  "@id": pageUrl + "#webpage",
+  "url": pageUrl,
+  "name": fullTitle,
+  "description": desc,
+  "inLanguage": lang,
+  "isPartOf": { "@id": site + "/#website" },
+  "about": { "@id": site + "/#organization" },
+  "primaryImageOfPage": ogImage
+}] -%}
+{%- if slug -%}
+{%- set graph = (graph.push({
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": t.nav_home, "item": site + ("" | langUrl(lang)) },
+    { "@type": "ListItem", "position": 2, "name": pageTitle, "item": pageUrl }
+  ]
+}), graph) -%}
+{%- endif -%}
+{%- set faqSchema = (pages.home | loc(lang)).faq if section == "home" else [] -%}
+{%- if faqSchema and faqSchema.length -%}
+{%- set qa = [] -%}
+{%- for q in faqSchema %}{% set qa = (qa.push({ "@type": "Question", "name": q.q, "acceptedAnswer": { "@type": "Answer", "text": q.a } }), qa) %}{% endfor -%}
+{%- set graph = (graph.push({ "@type": "FAQPage", "@id": pageUrl + "#faq", "mainEntity": qa }), graph) -%}
+{%- endif %}
+  <script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": graph } | dump | replace(r/<\//g, "<\\/") | safe }}</script>

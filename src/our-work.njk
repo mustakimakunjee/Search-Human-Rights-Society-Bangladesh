@@ -5,8 +5,8 @@ slug: "our-work"
 section: work
 permalink: "{{ slug | langUrl(lang) }}"
 eleventyComputed:
-  pageTitle: "{{ (pages.work | loc(lang)).title }}"
-  pageDescription: "{{ (pages.work | loc(lang)).intro }}"
+  pageTitle: "{{ (pages.work | loc(lang)).seo_title or (pages.work | loc(lang)).title }}"
+  pageDescription: "{{ (pages.work | loc(lang)).seo_description or (pages.work | loc(lang)).intro }}"
 ---
 {%- from "partials/icons.njk" import icon -%}
 {%- set c = pages.work | loc(lang) -%}

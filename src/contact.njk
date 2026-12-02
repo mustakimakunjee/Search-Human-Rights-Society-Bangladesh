@@ -5,8 +5,8 @@ slug: "contact"
 section: contact
 permalink: "{{ slug | langUrl(lang) }}"
 eleventyComputed:
-  pageTitle: "{{ (pages.contact | loc(lang)).title }}"
-  pageDescription: "{{ (pages.contact | loc(lang)).intro }}"
+  pageTitle: "{{ (pages.contact | loc(lang)).seo_title or (pages.contact | loc(lang)).title }}"
+  pageDescription: "{{ (pages.contact | loc(lang)).seo_description or (pages.contact | loc(lang)).intro }}"
 ---
 {%- from "partials/icons.njk" import icon -%}
 {%- set c = pages.contact | loc(lang) -%}

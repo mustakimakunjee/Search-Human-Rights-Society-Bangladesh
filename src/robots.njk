@@ -1,0 +1,11 @@
+---
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+---
+{%- set site = (settings.site_url or "") | replace(r/\/+$/, "") -%}
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+Sitemap: {{ site }}/sitemap.xml

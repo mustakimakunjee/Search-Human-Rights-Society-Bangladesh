@@ -30,6 +30,12 @@ export default function (eleventyConfig) {
     return lang === "bn" ? s.replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[d]) : s;
   });
 
+  // Return a copy of an object with one key set (for building JSON-LD in templates).
+  eleventyConfig.addFilter("setKey", (obj, key, value) => ({ ...obj, [key]: value }));
+
+  // Absolute date for the sitemap.
+  eleventyConfig.addFilter("isoDate", (d) => new Date(d || Date.now()).toISOString().slice(0, 10));
+
   eleventyConfig.addFilter("year", () => new Date().getFullYear());
 
   // Turn blank-line separated text into paragraphs (escaped).

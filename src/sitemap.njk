@@ -1,0 +1,29 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+{%- set site = (settings.site_url or "") | replace(r/\/+$/, "") -%}
+{%- set pagesList = [
+  { slug: "", priority: "1.0", freq: "weekly" },
+  { slug: "about", priority: "0.8", freq: "monthly" },
+  { slug: "our-work", priority: "0.9", freq: "monthly" },
+  { slug: "report", priority: "0.9", freq: "monthly" },
+  { slug: "get-involved", priority: "0.7", freq: "monthly" },
+  { slug: "contact", priority: "0.7", freq: "monthly" },
+  { slug: "news", priority: "0.4", freq: "monthly", skip: settings.news_url },
+  { slug: "legal-support", priority: "0.4", freq: "monthly", skip: settings.legal_support_url }
+] -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- for p in pagesList %}{% if not p.skip %}{% for l in langs %}
+  <url>
+    <loc>{{ site }}{{ p.slug | langUrl(l) }}</loc>
+    <lastmod>{{ "" | isoDate }}</lastmod>
+    <changefreq>{{ p.freq }}</changefreq>
+    <priority>{{ p.priority }}</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ site }}{{ p.slug | langUrl('en') }}"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="{{ site }}{{ p.slug | langUrl('bn') }}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ site }}{{ p.slug | langUrl('en') }}"/>
+  </url>
+{%- endfor %}{% endif %}{% endfor %}
+</urlset>

@@ -5,8 +5,8 @@ slug: "get-involved"
 section: involved
 permalink: "{{ slug | langUrl(lang) }}"
 eleventyComputed:
-  pageTitle: "{{ (pages.involved | loc(lang)).title }}"
-  pageDescription: "{{ (pages.involved | loc(lang)).intro }}"
+  pageTitle: "{{ (pages.involved | loc(lang)).seo_title or (pages.involved | loc(lang)).title }}"
+  pageDescription: "{{ (pages.involved | loc(lang)).seo_description or (pages.involved | loc(lang)).intro }}"
 ---
 {%- from "partials/icons.njk" import icon -%}
 {%- set c = pages.involved | loc(lang) -%}

@@ -1,6 +1,6 @@
 {
   "en": {
-    "seo_title": "Defending human rights in Bangladesh",
+    "seo_title": "Human rights organization in Bangladesh",
     "hero_eyebrow": "Human dignity. Justice. Accountability.",
     "hero_title": "Defending the rights and dignity of every person in Bangladesh.",
     "hero_text": "We document abuses, stand with survivors and hold power to account, so that no one has to face injustice alone.",
@@ -210,10 +210,11 @@
     "gallery": [],
     "partners_label": "Partners",
     "partners_title": "Working together with",
-    "partners": []
+    "partners": [],
+    "seo_description": "Independent human rights organization in Bangladesh. We document abuses, give survivors free legal guidance and support, and campaign for justice and accountability."
   },
   "bn": {
-    "seo_title": "বাংলাদেশে মানবাধিকার রক্ষায়",
+    "seo_title": "বাংলাদেশের মানবাধিকার সংগঠন",
     "hero_eyebrow": "মানব মর্যাদা। ন্যায়বিচার। জবাবদিহি।",
     "hero_title": "বাংলাদেশের প্রতিটি মানুষের অধিকার ও মর্যাদা রক্ষায় আমরা।",
     "hero_text": "আমরা মানবাধিকার লঙ্ঘনের তথ্য সংগ্রহ করি, ভুক্তভোগীদের পাশে দাঁড়াই এবং ক্ষমতাকে জবাবদিহির আওতায় আনি, যাতে কাউকে একা অন্যায়ের মুখোমুখি হতে না হয়।",
@@ -423,6 +424,7 @@
     "gallery": [],
     "partners_label": "সহযোগী",
     "partners_title": "যাদের সাথে কাজ করি",
-    "partners": []
+    "partners": [],
+    "seo_description": "বাংলাদেশের স্বাধীন মানবাধিকার সংগঠন। আমরা লঙ্ঘনের তথ্য সংগ্রহ করি, ভুক্তভোগীদের বিনামূল্যে আইনি পরামর্শ ও সহায়তা দিই এবং ন্যায়বিচার ও জবাবদিহির জন্য কাজ করি।"
   }
 }

@@ -5,8 +5,8 @@ slug: "report"
 section: report
 permalink: "{{ slug | langUrl(lang) }}"
 eleventyComputed:
-  pageTitle: "{{ (pages.report | loc(lang)).title }}"
-  pageDescription: "{{ (pages.report | loc(lang)).intro }}"
+  pageTitle: "{{ (pages.report | loc(lang)).seo_title or (pages.report | loc(lang)).title }}"
+  pageDescription: "{{ (pages.report | loc(lang)).seo_description or (pages.report | loc(lang)).intro }}"
 ---
 {%- from "partials/icons.njk" import icon -%}
 {%- set c = pages.report | loc(lang) -%}

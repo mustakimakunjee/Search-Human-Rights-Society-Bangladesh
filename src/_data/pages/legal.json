@@ -2,11 +2,15 @@
   "en": {
     "title": "Legal Support Center",
     "intro": "Our Legal Support Center will offer guidance to survivors and families seeking justice. Its website is launching soon.",
-    "follow_text": "If you need help now, please report your case or contact our team."
+    "follow_text": "If you need help now, please report your case or contact our team.",
+    "seo_title": "",
+    "seo_description": ""
   },
   "bn": {
     "title": "আইনি সহায়তা কেন্দ্র",
     "intro": "আমাদের আইনি সহায়তা কেন্দ্র ন্যায়বিচারপ্রত্যাশী ভুক্তভোগী ও পরিবারকে পরামর্শ দেবে। এর ওয়েবসাইট শীঘ্রই চালু হচ্ছে।",
-    "follow_text": "এখনই সহায়তা প্রয়োজন হলে অভিযোগ জানান বা আমাদের দলের সাথে যোগাযোগ করুন।"
+    "follow_text": "এখনই সহায়তা প্রয়োজন হলে অভিযোগ জানান বা আমাদের দলের সাথে যোগাযোগ করুন।",
+    "seo_title": "",
+    "seo_description": ""
   }
 }

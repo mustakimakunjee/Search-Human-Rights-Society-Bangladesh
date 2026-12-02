@@ -6,6 +6,7 @@ section: home
 permalink: "{{ '' | langUrl(lang) }}"
 eleventyComputed:
   pageTitle: "{{ (pages.home | loc(lang)).seo_title }}"
+  pageDescription: "{{ (pages.home | loc(lang)).seo_description or (pages.global | loc(lang)).meta_description }}"
 ---
 {%- from "partials/icons.njk" import icon -%}
 {%- set c = pages.home | loc(lang) -%}
@@ -39,7 +40,7 @@ eleventyComputed:
       <span class="emblem-glow"></span>
       <span class="emblem-ring"></span>
       <span class="emblem-ring emblem-ring-2"></span>
-      <img src="/assets/img/logo-{{ lang }}.png" alt="" width="320" height="320">
+      <img src="/assets/img/logo-{{ lang }}.webp" alt="" width="320" height="320" fetchpriority="high">
     </div>
   </div>
   <div class="hero-foot container">
@@ -100,6 +101,8 @@ eleventyComputed:
     {%- endfor %}
   </div>
 </section>
+
+{% set chairVariant = "home" %}{% include "partials/chairman.njk" %}
 
 {%- if c.campaigns and c.campaigns.length %}
 {%- set enCamp = pages.home.en.campaigns or [] -%}
