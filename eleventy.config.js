@@ -24,6 +24,12 @@ export default function (eleventyConfig) {
     return lang === "en" ? `/${s}` : `/${lang}/${s}`;
   });
 
+  // Show numbers in Bengali digits on Bengali pages.
+  eleventyConfig.addFilter("digits", (v, lang) => {
+    const s = v === undefined || v === null ? "" : String(v);
+    return lang === "bn" ? s.replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[d]) : s;
+  });
+
   eleventyConfig.addFilter("year", () => new Date().getFullYear());
 
   // Turn blank-line separated text into paragraphs (escaped).
