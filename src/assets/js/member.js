@@ -98,7 +98,7 @@
   async function boot() {
     if (root.dataset.mode === "verify") return renderVerify();
     try {
-      const d = await api("/api/member/me");
+      const d = await api("/api/member?a=me");
       Object.assign(state, { member: d.member, photo: d.photo, code: d.verify_code });
       renderDash();
     } catch (e) {
@@ -125,7 +125,7 @@
     return h("form", { class: "form", novalidate: true, onsubmit: async (e) => {
       e.preventDefault(); status(msg, ""); busy(btn, true);
       try {
-        await api("/api/member/login", { method: "POST", body: { login: login.value, password: pw.input.value } });
+        await api("/api/member?a=login", { method: "POST", body: { login: login.value, password: pw.input.value } });
         await boot();
       } catch (err) { status(msg, errText(err.message)); } finally { busy(btn, false); }
     } }, field(T.login_id, login), field(T.password, pw.wrap), btn, msg, h("p", { class: "hint", text: T.forgot }));
@@ -142,7 +142,7 @@
       if (!agree.checked) return status(msg, errText("agree"));
       busy(btn, true);
       try {
-        await api("/api/member/register", { method: "POST", body: {
+        await api("/api/member?a=register", { method: "POST", body: {
           name: v.name.value, name_bn: v.name_bn.value, phone: v.phone.value, email: v.email.value,
           password: pw.input.value, district: v.district.value, photo: v.photo,
         } });
@@ -170,7 +170,7 @@
       h("div", { class: "dash-who" }, h("p", { class: "muted", text: T.hello }), h("h2", { class: "h3", text: name }),
         h("p", { class: "dash-meta" }, badge, m.member_no ? h("span", { class: "mono", text: m.member_no }) : null)),
       h("button", { type: "button", class: "btn btn-outline btn-sm", text: T.logout, onclick: async () => {
-        await fetch("/api/member/logout", { method: "POST" }).catch(() => {}); state.member = null; renderAuth("login");
+        await fetch("/api/member?a=logout", { method: "POST" }).catch(() => {}); state.member = null; renderAuth("login");
       } }));
     const nav = h("div", { class: "seg seg-wide", role: "tablist" }, ...tabs.map(([k, label]) =>
       h("button", { type: "button", role: "tab", "aria-selected": String(k === state.tab), class: k === state.tab ? "on" : "", text: label, onclick: () => { state.tab = k; renderDash(); } })));
@@ -198,7 +198,7 @@
         const body = Object.fromEntries(Object.entries(inputs).map(([k, el]) => [k, el.value]));
         if (draft.photo !== undefined) body.photo = draft.photo;
         try {
-          const out = await api("/api/member/me", { method: "PUT", body });
+          const out = await api("/api/member?a=me", { method: "PUT", body });
           state.member = out.member; if (draft.photo !== undefined) state.photo = draft.photo;
           renderDash(); const s = root.querySelector(".form-status"); if (s) status(s, T.saved, true);
         } catch (err) { status(msg, errText(err.message)); } finally { busy(btn, false); }
@@ -236,7 +236,7 @@
       if (n1.input.value !== n2.input.value) return status(msg, errText("mismatch"));
       busy(btn, true);
       try {
-        await api("/api/member/password", { method: "POST", body: { current: cur.input.value, next: n1.input.value } });
+        await api("/api/member?a=password", { method: "POST", body: { current: cur.input.value, next: n1.input.value } });
         form.reset(); status(msg, T.password_changed, true);
       } catch (err) { status(msg, errText(err.message)); } finally { busy(btn, false); }
     } }, field(T.current_password, cur.wrap), field(T.new_password, n1.wrap, T.password_hint), field(T.repeat_password, n2.wrap), btn, msg);
@@ -409,7 +409,7 @@
     const run = async () => {
       out.replaceChildren(); busy(btn, true);
       try {
-        const d = await api(`/api/member/verify?id=${encodeURIComponent(id.value)}&code=${encodeURIComponent(code.value)}`);
+        const d = await api(`/api/member?a=verify&id=${encodeURIComponent(id.value)}&code=${encodeURIComponent(code.value)}`);
         const nm = (k) => (cfg.lang === "bn" && d[k + "_bn"]) || d[k] || "";
         out.replaceChildren(h("div", { class: "notice-box " + (d.valid ? "is-ok" : "is-error") },
           h("strong", { text: d.valid ? "✓ " + T.verify_valid : "⚠ " + T.verify_inactive }),
