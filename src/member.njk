@@ -1,0 +1,25 @@
+---
+layout: layouts/base.njk
+pagination: { data: langs, size: 1, alias: lang }
+slug: "member"
+section: member
+noindex: true
+permalink: "{{ slug | langUrl(lang) }}"
+eleventyComputed:
+  pageTitle: "{{ (member | loc(lang)).title }}"
+  pageDescription: "{{ (member | loc(lang)).intro }}"
+---
+{%- set m = member | loc(lang) -%}
+{%- set g = pages.global | loc(lang) -%}
+{%- set c = { title: m.title, intro: m.intro } -%}
+{%- set t = strings | loc(lang) -%}
+{% include "partials/page-hero.njk" %}
+<section class="section member-section">
+  <div class="container">
+    <div id="member-app" class="member-app" data-mode="portal" aria-live="polite">
+      <p class="member-loading">{{ m.loading }}</p>
+      <noscript><p>JavaScript is required for the member portal.</p></noscript>
+    </div>
+  </div>
+</section>
+{% include "partials/member-config.njk" %}

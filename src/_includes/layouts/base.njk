@@ -1,6 +1,7 @@
 {%- from "partials/icons.njk" import icon -%}
 {%- set g = pages.global | loc(lang) -%}
 {%- set t = strings | loc(lang) -%}
+{%- set mt = member | loc(lang) -%}
 {%- set other = "bn" if lang == "en" else "en" -%}
 {%- set logo = "/assets/img/logo-" + lang + "-112.webp" -%}
 {%- set fullTitle = (pageTitle + " | " + g.org_name) if pageTitle else g.org_name -%}
@@ -104,6 +105,7 @@
           {%- endfor %}
         </ul>
         <div class="nav-actions">
+          <a class="lang-switch member-link" href="{{ 'member' | langUrl(lang) }}" title="{{ mt.nav }}"{% if section == 'member' %} aria-current="page"{% endif %}>{{ icon("user", "icon icon-sm") }}<span class="member-link-text">{{ mt.nav }}</span></a>
           <a class="lang-switch" href="{{ slug | langUrl(other) }}" lang="{{ other }}" hreflang="{{ other }}" aria-label="{{ t.lang_switch_label }}">{{ icon("globe", "icon icon-sm") }}<span>{{ t.lang_switch }}</span></a>
           <a class="btn btn-red btn-sm" href="{{ 'report' | langUrl(lang) }}"{% if section == 'report' %} aria-current="page"{% endif %}>{{ t.nav_report }}</a>
         </div>
@@ -150,6 +152,7 @@
           <li><a href="{{ item.href }}"{% if item.ext %} target="_blank" rel="noopener"{% endif %}>{{ item.label }}</a></li>
           {%- endfor %}
           <li><a href="{{ 'report' | langUrl(lang) }}">{{ t.nav_report }}</a></li>
+          <li><a href="{{ 'member' | langUrl(lang) }}">{{ mt.nav }}</a></li>
         </ul>
       </div>
       <div>
