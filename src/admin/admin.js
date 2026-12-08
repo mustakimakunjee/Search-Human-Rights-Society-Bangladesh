@@ -97,6 +97,7 @@ function startApp() {
   const nav = $("#side-nav");
   nav.replaceChildren(
     h("button", { class: "side-link", type: "button", "data-view": "home", onclick: () => go("home") }, "🏠 Dashboard", h("small", { lang: "bn", text: "ড্যাশবোর্ড" })),
+    h("button", { class: "side-link", type: "button", "data-view": "members", onclick: () => go("members") }, "👥 Members", h("small", { lang: "bn", text: "সদস্য ও আইডি কার্ড" })),
     ...SECTIONS.map((g) => h("div", { class: "side-group" },
       h("p", { class: "side-h", text: g.group }),
       ...g.files.map((f) => h("button", { class: "side-link", type: "button", "data-view": f.key, onclick: () => go(f.key) }, f.label, h("small", { lang: "bn", text: f.bn })))
@@ -128,6 +129,7 @@ async function go(view, initial = false) {
   document.querySelectorAll("[data-view]").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
   $("#langs").hidden = true;
   if (view === "password") return renderPassword();
+  if (view === "members") return renderMembers();
   if (!FILES[view]) return renderHome();
   state.current = view;
   const f = FILES[view];
@@ -156,6 +158,8 @@ function renderHome() {
       h("strong", { text: "How it works · কীভাবে কাজ করে" }),
       h("p", { lang: "bn", text: "বাম পাশ থেকে একটি পেজ বেছে নিন, English বা বাংলা ট্যাবে লেখা বদলান, তারপর \"Save & publish\" চাপুন। প্রায় ১ মিনিট পর ওয়েবসাইটে পরিবর্তন দেখা যাবে।" })
     ),
+    h("section", { class: "dash-group" }, h("h2", { text: "Members" }), h("div", { class: "dash-grid" },
+      h("button", { class: "dash-card", type: "button", onclick: () => go("members") }, h("strong", { text: "Members & ID cards" }), h("span", { lang: "bn", text: "সদস্য অনুমোদন ও তথ্য" })))),
     ...SECTIONS.map((g) => h("section", { class: "dash-group" },
       h("h2", { text: g.group }),
       h("div", { class: "dash-grid" }, ...g.files.map((f) =>
@@ -353,6 +357,201 @@ function renderPassword() {
     msg
   );
   $("#content").replaceChildren(form);
+}
+
+
+/* ---------------- members ---------------- */
+const M_STATUS = {
+  pending: "Pending · অপেক্ষমাণ", active: "Active · সক্রিয়", suspended: "Suspended · স্থগিত", rejected: "Rejected · বাতিল",
+};
+const M_ERR = {
+  bad_phone: "Enter a valid mobile number (01XXXXXXXXX).", bad_email: "Enter a valid email.",
+  phone_taken: "Another member already uses this mobile number.", email_taken: "Another member already uses this email.",
+  member_no_taken: "Another member already has this Member ID.", name_required: "Name is required.",
+  members_not_configured: "The member database is not connected yet.",
+};
+const mErr = (e) => M_ERR[e.message] || e.message;
+// [key, label, type]
+const M_FIELDS_ORG = [
+  ["member_no", "Member ID · সদস্য আইডি", "text", "Left empty, a number is given automatically on approval."],
+  ["designation", "Designation (English) · পদবি", "text"], ["designation_bn", "Designation (Bangla) · পদবি (বাংলা)", "text"],
+  ["committee", "Committee (English) · কমিটি", "text"], ["committee_bn", "Committee (Bangla) · কমিটি (বাংলা)", "text"],
+  ["joined", "Member since · সদস্য হওয়ার তারিখ", "date"], ["valid_until", "Card valid until · কার্ডের মেয়াদ", "date"],
+  ["note", "Private admin note · অভ্যন্তরীণ নোট", "textarea", "Only admins see this."],
+];
+const M_FIELDS_SELF = [
+  ["name", "Name (English) · নাম", "text"], ["name_bn", "Name (Bangla) · নাম (বাংলা)", "text"],
+  ["phone", "Mobile (login) · মোবাইল", "tel"], ["email", "Email · ইমেইল", "email"],
+  ["father", "Father's name · পিতার নাম", "text"], ["mother", "Mother's name · মাতার নাম", "text"],
+  ["dob", "Date of birth · জন্ম তারিখ", "date"], ["gender", "Gender · লিঙ্গ", "text"],
+  ["blood", "Blood group · রক্তের গ্রুপ", "text"], ["nid", "NID / Birth reg. · এনআইডি", "text"],
+  ["occupation", "Occupation · পেশা", "text"], ["emergency", "Emergency contact · জরুরি যোগাযোগ", "tel"],
+  ["district", "District · জেলা", "text"], ["upazila", "Upazila · উপজেলা", "text"],
+  ["address", "Address · ঠিকানা", "textarea"],
+];
+const mState = { list: null, filter: "pending", q: "" };
+
+async function renderMembers(reload = true) {
+  state.current = null;
+  $("#crumb").textContent = "Members · সদস্য";
+  $("#title").textContent = "Members & ID cards";
+  $("#subtitle").textContent = "Approve new members, update their designation and committee, and reset passwords. Members log in at /member/.";
+  const content = $("#content");
+  if (reload || !mState.list) {
+    content.replaceChildren(h("p", { class: "loading", text: "Loading… · লোড হচ্ছে…" }));
+    try {
+      const d = await api("/api/members");
+      if (!d.configured) return content.replaceChildren(membersSetup());
+      mState.list = d.members;
+    } catch (err) { if (err.message !== "unauthorized") content.replaceChildren(h("p", { class: "msg", text: "Could not load members: " + mErr(err) })); return; }
+  }
+  const list = mState.list;
+  const count = (st) => list.filter((m) => !st || m.status === st).length;
+  if (mState.filter === "pending" && !count("pending")) mState.filter = "";
+  const q = mState.q.trim().toLowerCase();
+  const rows = list.filter((m) => (!mState.filter || m.status === mState.filter) &&
+    (!q || [m.name, m.name_bn, m.phone, m.email, m.member_no, m.district, m.committee].join(" ").toLowerCase().includes(q)));
+  const filters = h("div", { class: "m-filters" },
+    ...[["", "All · সব"], ["pending", M_STATUS.pending], ["active", M_STATUS.active], ["suspended", M_STATUS.suspended], ["rejected", M_STATUS.rejected]].map(([k, label]) =>
+      h("button", { type: "button", class: "chip" + (mState.filter === k ? " on" : ""), onclick: () => { mState.filter = k; renderMembers(false); } }, label, h("b", { text: String(count(k)) }))));
+  const search = h("input", { type: "search", class: "m-search", placeholder: "Search name, phone, ID… · খুঁজুন", value: mState.q, oninput: (e) => {
+    mState.q = e.target.value; clearTimeout(search.t); search.t = setTimeout(() => { renderMembers(false); const el = $(".m-search"); el.focus(); el.setSelectionRange(el.value.length, el.value.length); }, 250);
+  } });
+  const table = rows.length ? h("div", { class: "m-table" },
+    ...rows.map((m) => h("button", { type: "button", class: "m-row", onclick: () => memberDetail(m.uid) },
+      h("span", { class: "m-name" }, h("strong", { text: m.name || "—" }), h("small", { text: [m.name_bn, m.district].filter(Boolean).join(" · ") })),
+      h("span", { class: "m-id", text: m.member_no || "—" }),
+      h("span", { class: "m-phone", text: m.phone }),
+      h("span", { class: "m-badge m-" + m.status, text: (M_STATUS[m.status] || m.status).split(" · ")[0] }))))
+    : h("p", { class: "muted", text: list.length ? "No members match. · কোনো সদস্য পাওয়া যায়নি।" : "No members yet. When people register at /member/, they appear here. · এখনো কোনো সদস্য নেই।" });
+  content.replaceChildren(
+    h("div", { class: "m-toolbar" }, search,
+      h("button", { class: "btn btn-primary", type: "button", onclick: () => memberDetail(null) }, "+ Add member · সদস্য যোগ"),
+      h("button", { class: "btn", type: "button", onclick: exportCsv, disabled: !list.length }, "⬇ Export CSV")),
+    filters, table);
+}
+
+function membersSetup() {
+  return h("div", { class: "notice" },
+    h("strong", { text: "Connect the member database · সদস্য ডাটাবেস যুক্ত করুন" }),
+    h("p", { text: "Member details are personal, so they are kept in a private database, not on GitHub. In Vercel open this project → Storage → Create Database → \"Upstash for Redis\" (free plan) → Connect to this project (all environments). Then redeploy." }),
+    h("p", { lang: "bn", text: "Vercel-এ প্রজেক্ট → Storage → Create Database → \"Upstash for Redis\" (Free) বেছে নিয়ে এই প্রজেক্টে Connect করুন, তারপর আবার Deploy করুন।" }));
+}
+
+function exportCsv() {
+  const cols = ["member_no", "status", ...M_FIELDS_SELF.map((f) => f[0]), ...M_FIELDS_ORG.map((f) => f[0]).filter((k) => k !== "member_no"), "created"];
+  const esc = (v) => { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const csv = "﻿" + [cols.join(","), ...mState.list.map((m) => cols.map((c) => esc(m[c])).join(","))].join("\n");
+  const a = h("a", { href: URL.createObjectURL(new Blob([csv], { type: "text/csv" })), download: `members-${new Date().toISOString().slice(0, 10)}.csv` });
+  document.body.append(a); a.click(); a.remove();
+}
+
+async function memberDetail(uid) {
+  const isNew = !uid;
+  const m = isNew ? { status: "pending" } : clone(mState.list.find((x) => x.uid === uid));
+  const content = $("#content");
+  $("#title").textContent = isNew ? "Add member · নতুন সদস্য" : (m.name || "Member");
+  $("#subtitle").textContent = isNew ? "Add an existing member. They get a temporary password that you give them." : `Registered ${new Date(m.created).toLocaleDateString()} · ${m.phone}`;
+  const inputs = {};
+  let photo;
+  const fld = ([k, label, type, hint]) => {
+    const id = "m-" + k;
+    let el;
+    if (type === "textarea") { el = h("textarea", { id, rows: "3" }); el.value = m[k] || ""; }
+    else el = h("input", { id, type, value: m[k] || "" });
+    inputs[k] = el;
+    return h("div", { class: "field" }, h("label", { for: id, text: label }), hint ? h("p", { class: "hint", text: hint }) : null, el);
+  };
+  const statusSel = h("select", { id: "m-status" }, ...Object.entries(M_STATUS).map(([k, l]) => h("option", { value: k, selected: m.status === k, text: l })));
+  const photoBox = h("div", { class: "m-photo" }, h("p", { class: "muted", text: isNew ? "" : "Loading photo…" }));
+  const drawPhoto = (src) => {
+    const file = h("input", { type: "file", accept: "image/*", hidden: true, onchange: (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const img = new Image();
+      img.onload = () => {
+        const W = 360, H = 480, r = W / H; let sw = img.naturalWidth, sh = img.naturalHeight, sx = 0, sy = 0;
+        if (sw / sh > r) { const nw = sh * r; sx = (sw - nw) / 2; sw = nw; } else { const nh = sw / r; sy = (sh - nh) * 0.35; sh = nh; }
+        const c = document.createElement("canvas"); c.width = W; c.height = H;
+        const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, W, H); x.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+        photo = c.toDataURL("image/jpeg", 0.86); drawPhoto(photo);
+      };
+      img.src = URL.createObjectURL(f);
+    } });
+    photoBox.replaceChildren(
+      src ? h("img", { src, alt: "" }) : h("div", { class: "img-empty", text: "No photo · ছবি নেই" }),
+      h("div", { class: "row" },
+        h("button", { class: "btn btn-small", type: "button", onclick: () => file.click() }, "Change photo · ছবি বদলান"),
+        src ? h("button", { class: "btn btn-small btn-ghost", type: "button", onclick: () => { photo = ""; drawPhoto(""); } }, "Remove") : null),
+      file);
+  };
+  if (isNew) drawPhoto(""); else api(`/api/members?photo=${encodeURIComponent(uid)}`).then((d) => drawPhoto(d.photo)).catch(() => drawPhoto(""));
+
+  const msg = h("p", { class: "msg", role: "status" });
+  const collect = () => {
+    const body = Object.fromEntries(Object.entries(inputs).map(([k, el]) => [k, el.value]));
+    body.status = statusSel.value;
+    if (photo !== undefined) body.photo = photo;
+    return body;
+  };
+  async function save(extra = {}) {
+    msg.className = "msg"; msg.textContent = "Saving… · সেভ হচ্ছে…";
+    try {
+      if (isNew) {
+        const out = await api("/api/members", { method: "POST", body: { action: "create", ...collect(), ...extra } });
+        let saved = out.member;
+        {
+          saved = (await api("/api/members", { method: "POST", body: { action: "update", uid: saved.uid, ...collect(), ...extra } })).member;
+        }
+        mState.list.unshift(saved);
+        showTempPassword(saved, out.temp_password);
+        return;
+      }
+      const out = await api("/api/members", { method: "POST", body: { action: "update", uid, ...collect(), ...extra } });
+      Object.assign(mState.list.find((x) => x.uid === uid), out.member);
+      toast("Saved · সেভ হয়েছে");
+      renderMembers(false);
+    } catch (err) { if (err.message !== "unauthorized") msg.textContent = "Could not save: " + mErr(err); }
+  }
+  async function resetPw() {
+    if (!confirm("Create a new temporary password for this member? Their old password will stop working.\nনতুন অস্থায়ী পাসওয়ার্ড তৈরি করবেন?")) return;
+    try { const out = await api("/api/members", { method: "POST", body: { action: "reset_password", uid } }); showTempPassword(m, out.temp_password); }
+    catch (err) { msg.textContent = mErr(err); }
+  }
+  async function del() {
+    if (!confirm(`Delete ${m.name} permanently? This cannot be undone.\nস্থায়ীভাবে মুছে ফেলবেন? এটি ফেরত আনা যাবে না।`)) return;
+    try { await api("/api/members", { method: "POST", body: { action: "delete", uid } }); mState.list = mState.list.filter((x) => x.uid !== uid); toast("Deleted · মুছে ফেলা হয়েছে"); renderMembers(false); }
+    catch (err) { msg.textContent = mErr(err); }
+  }
+
+  content.replaceChildren(h("div", { class: "editor m-detail" },
+    h("button", { class: "btn btn-small btn-ghost", type: "button", onclick: () => renderMembers(false) }, "← All members · সব সদস্য"),
+    m.status === "pending" && !isNew ? h("div", { class: "notice" },
+      h("strong", { text: "New application · নতুন আবেদন" }),
+      h("p", { text: "Check the details, set designation and committee, then approve. A Member ID and card validity (2 years) are set automatically if left empty." }),
+      h("div", { class: "row" },
+        h("button", { class: "btn btn-primary", type: "button", onclick: () => save({ status: "active" }) }, "✓ Approve · অনুমোদন"),
+        h("button", { class: "btn", type: "button", onclick: () => save({ status: "rejected" }) }, "✕ Reject · বাতিল"))) : null,
+    h("section", { class: "m-sec" }, h("h2", { text: "Organization · সাংগঠনিক তথ্য" }),
+      h("div", { class: "field" }, h("label", { for: "m-status", text: "Status · অবস্থা" }), statusSel),
+      h("div", { class: "m-grid" }, ...M_FIELDS_ORG.map(fld))),
+    h("section", { class: "m-sec" }, h("h2", { text: "Personal · ব্যক্তিগত তথ্য" }), photoBox,
+      h("div", { class: "m-grid" }, ...M_FIELDS_SELF.map(fld))),
+    h("div", { class: "row m-actions" },
+      h("button", { class: "btn btn-primary", type: "button", onclick: () => save() }, isNew ? "Add member · যোগ করুন" : "Save · সেভ করুন"),
+      isNew ? null : h("button", { class: "btn", type: "button", onclick: resetPw }, "🔑 Reset password"),
+      isNew ? null : h("button", { class: "btn btn-danger", type: "button", onclick: del }, "Delete · মুছুন")),
+    msg));
+}
+
+function showTempPassword(m, pw) {
+  $("#content").replaceChildren(h("div", { class: "editor narrow" },
+    h("div", { class: "notice" },
+      h("strong", { text: "Temporary password · অস্থায়ী পাসওয়ার্ড" }),
+      h("p", { text: `Give this to ${m.name || "the member"} privately. They log in at /member/ with their mobile number (${m.phone}) and should change it under “Password”.` }),
+      h("p", { lang: "bn", text: "এই পাসওয়ার্ডটি সদস্যকে গোপনে দিন। তিনি মোবাইল নম্বর দিয়ে /member/ পেজে লগইন করে পাসওয়ার্ড বদলে নেবেন।" }),
+      h("p", { class: "temp-pw", text: pw }),
+      h("p", { class: "hint", text: "It is shown only once. · এটি একবারই দেখানো হবে।" })),
+    h("button", { class: "btn btn-primary", type: "button", onclick: () => renderMembers(false) }, "Done · ঠিক আছে")));
 }
 
 boot();

@@ -1,0 +1,100 @@
+/* Member portal (loaded only on /member/ pages) */
+.member-section { background: var(--cream); padding-top: clamp(40px, 6vw, 72px); }
+.member-app { display: grid; gap: 24px; }
+.member-loading { text-align: center; color: var(--muted); }
+.member-app input[type="tel"], .member-app input[type="password"], .member-app input[type="number"] {
+  width: 100%; font: inherit; font-size: 1rem; color: var(--ink);
+  padding: 14px 16px; border-radius: 12px; border: 1.5px solid var(--line); background: #fbfbf9;
+}
+.member-app input[disabled] { opacity: .7; cursor: not-allowed; }
+.member-app .label { font-weight: 600; font-size: .95rem; color: var(--green-950); }
+.member-app .muted { color: var(--muted); margin: 0; }
+.member-app .h3 { margin: 0; font-size: 1.4rem; }
+.mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: .02em; }
+.narrow { max-width: 620px; margin-inline: auto; width: 100%; }
+
+/* auth card */
+.auth-shell { max-width: 720px; margin-inline: auto; width: 100%; display: grid; gap: 22px; }
+.auth-brand { display: flex; align-items: center; gap: 14px; }
+.auth-brand img { border-radius: 50%; box-shadow: var(--shadow-sm); }
+.auth-brand p { margin: 0; font-weight: 700; color: var(--green-900); line-height: 1.3; }
+
+/* segmented tabs */
+.seg { display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px; background: var(--green-100); justify-self: start; flex-wrap: wrap; }
+.seg button { font: inherit; font-weight: 600; border: 0; background: transparent; color: var(--green-900); padding: 10px 20px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; }
+.seg button.on { background: var(--green-800); color: #fff; box-shadow: var(--shadow-sm); }
+.seg button:not(.on):hover { background: rgba(255,255,255,.7); }
+.seg-sm button { padding: 6px 14px; font-size: .9rem; }
+
+/* password field */
+.pw-wrap { position: relative; }
+.pw-wrap input { padding-right: 84px !important; }
+.pw-toggle { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: 0; background: none; color: var(--green-700); font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer; padding: 6px 10px; }
+
+.btn-link { border: 0; background: none; color: var(--red-600); font: inherit; font-weight: 600; cursor: pointer; padding: 6px 4px; }
+.btn.is-busy { opacity: .65; pointer-events: none; }
+
+/* photo picker */
+.photo-picker { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.photo-preview { width: 108px; height: 144px; object-fit: cover; border-radius: 14px; border: 3px solid #fff; box-shadow: var(--shadow); background: var(--green-100); }
+.photo-empty { display: grid; place-items: center; font-size: 2.6rem; color: var(--green-700); }
+.photo-actions { display: grid; gap: 6px; justify-items: start; flex: 1; min-width: 200px; }
+.photo-actions .hint { margin: 0; }
+
+/* notices + badges */
+.notice-box { padding: 16px 20px; border-radius: 14px; background: var(--green-100); color: var(--green-900); border: 1px solid rgba(0,102,58,.15); margin: 0; }
+.notice-box.is-error { background: var(--red-100); color: var(--red-700); border-color: rgba(215,25,32,.2); }
+.notice-box.is-ok { background: #e6f6ec; }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+.badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.badge-active { background: var(--green-100); color: var(--green-700); }
+.badge-pending { background: #fff4d6; color: #8a5a00; }
+.badge-suspended, .badge-rejected { background: var(--red-100); color: var(--red-700); }
+
+/* dashboard */
+.dash-head { display: flex; align-items: center; gap: 20px; padding: 22px 26px; }
+.dash-photo { width: 72px; height: 96px; object-fit: cover; border-radius: 12px; background: var(--green-100); font-size: 2rem; flex: none; }
+.dash-who { flex: 1; min-width: 0; }
+.dash-who .h3 { overflow-wrap: anywhere; }
+.dash-meta { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 6px 0 0; }
+.dash-meta .mono { font-weight: 700; color: var(--green-900); }
+.dash-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+.org-panel { display: grid; gap: 4px; position: sticky; top: calc(var(--header-h) + 20px); }
+.org-panel .h3 { margin-bottom: 10px; }
+.ro { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.ro span { color: var(--muted); font-size: .92rem; }
+.ro strong { text-align: right; color: var(--green-950); overflow-wrap: anywhere; }
+.org-panel .hint { margin-top: 12px; }
+@media (max-width: 920px) {
+  .dash-grid { grid-template-columns: 1fr; }
+  .org-panel { position: static; order: -1; }
+}
+@media (max-width: 560px) {
+  .dash-head { flex-wrap: wrap; padding: 18px; }
+  .dash-head .btn { width: 100%; }
+  .seg-wide { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 16px; }
+  .seg-wide button { padding: 10px 8px; border-radius: 12px; }
+}
+
+/* ID card */
+.card-view { display: grid; gap: 22px; }
+.card-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.card-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 320px)); gap: 28px; justify-content: center; }
+.id-canvas { width: 100%; height: auto; aspect-ratio: 638 / 1011; border-radius: 18px; box-shadow: var(--shadow-lg); background: #fff; }
+.card-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+@media (max-width: 640px) { .card-pair { grid-template-columns: minmax(0, 320px); } }
+
+/* verify */
+.verify-out:empty { display: none; }
+.verify-dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 14px 0 0; }
+.verify-dl dt { color: var(--muted); }
+.verify-dl dd { margin: 0; font-weight: 600; color: var(--ink); }
+
+/* print both sides at real card size (54 × 85.6 mm) */
+#card-print { display: none; }
+@media print {
+  body.printing-card > *:not(#card-print) { display: none !important; }
+  body.printing-card #card-print { display: flex !important; gap: 8mm; padding: 10mm; }
+  #card-print img { width: 54mm; height: 85.6mm; border: .2mm solid #ccc; border-radius: 3mm; }
+  @page { margin: 0; }
+}

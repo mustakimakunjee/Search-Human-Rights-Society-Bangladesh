@@ -154,6 +154,8 @@ html[lang="bn"] .main-nav ul a { font-size: 1rem; }
 .is-over-hero .lang-switch:hover { background: rgba(255,255,255,.1); color: #fff; border-color: #fff; }
 .lang-switch[lang="bn"] { font-family: var(--font-bn); font-size: .98rem; }
 .lang-switch[lang="en"] { font-family: var(--font-sans); }
+.member-link[aria-current="page"] { border-color: var(--green-700); background: var(--green-100); }
+@media (min-width: 1081px) and (max-width: 1360px) { .member-link-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .member-link { padding: 8px; } }
 
 .nav-toggle { display: none; margin-left: auto; width: 46px; height: 46px; border-radius: 12px; border: 0; background: transparent; cursor: pointer; color: var(--green-950); position: relative; z-index: 210; }
 .is-over-hero .nav-toggle { color: #fff; }

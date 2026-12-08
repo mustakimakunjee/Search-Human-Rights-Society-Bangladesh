@@ -1,0 +1,14 @@
+{%- set cfg = {
+  lang: lang,
+  t: member | loc(lang),
+  t_en: member.en,
+  t_bn: member.bn,
+  org: { en: pages.global.en.org_name, bn: pages.global.bn.org_name or pages.global.en.org_name },
+  address: { en: pages.global.en.address, bn: pages.global.bn.address or pages.global.en.address },
+  phone: settings.phone,
+  site: (settings.site_url or "") | replace(r/\/+$/, ""),
+  verify: "member/verify" | langUrl(lang)
+} -%}
+<script type="application/json" id="member-config">{{ cfg | dump | replace("<", "\\u003c") | safe }}</script>
+<link rel="stylesheet" href="/assets/css/member.css">
+<script src="/assets/js/member.js" defer></script>

@@ -45,3 +45,15 @@ npm run build    # output in _site/
 Logos: `src/assets/img/logo-en.png` (English) and `logo-bn.png` (Bengali).
 
 Designed & developed by [Fanrmer Limited](https://www.fanrmer.com.bd/).
+
+## Member portal (`/member/`)
+
+Members register, log in with their mobile number (or email), keep their profile up to date and
+download their ID card (front and back PNG, or print/PDF). Admins approve and manage members in the
+admin panel under **Members**. Anyone can check a card at `/member/verify/` with the member ID and the
+code printed on the back.
+
+Member data is personal, so it is **not** stored in this repository. It lives in a free Upstash Redis
+database connected to the Vercel project: Vercel → Project → Storage → Create Database →
+"Upstash for Redis" → connect to the project, then redeploy. This adds `KV_REST_API_URL` and
+`KV_REST_API_TOKEN`. Optional: `MEMBER_ID_PREFIX` (default `SHRSB`, giving IDs like `SHRSB-0001`).
